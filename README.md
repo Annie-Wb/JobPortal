@@ -1,43 +1,55 @@
-# Astro Starter Kit: Minimal
+# Lund CE Jobs
+
+A fast job board for **Computer Engineering students in Lund**. It polls
+employers' own career pages and ATS boards for summer jobs, internships,
+part-time roles and thesis projects, deduplicates them in SQLite, and serves a
+server-rendered feed with browser-local seen state, live updates and Web Push
+notifications.
+
+**Status: architecture and contracts are complete; implementation starts at
+M0 in [`docs/PLAN.md`](docs/PLAN.md).** The Astro app is still the minimal
+starter — there is no feed yet.
+
+## Documentation
+
+- [`AGENTS.md`](AGENTS.md) — how to work in this repo (read first).
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — system design and decisions.
+- [`docs/SOURCES.md`](docs/SOURCES.md) — verified employers/endpoints, robots
+  status, and the playbook for adding a source.
+- [`docs/PLAN.md`](docs/PLAN.md) — M0–M7 with acceptance criteria.
+- [`src/lib/types.ts`](src/lib/types.ts) — shared domain contracts.
+- [`db/migrations/0001_init.sql`](db/migrations/0001_init.sql) — database schema.
+
+## Quick start
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The dev server runs at `http://localhost:4321`. In this environment, prefer the
+background mode:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+astro dev --background
+astro dev status
+astro dev logs --follow
+astro dev stop
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Database migration, ingestion, tests and the worker are added in M0–M1; see
+`docs/PLAN.md`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Design in one paragraph
 
-Any static assets, like images, can be placed in the `public/` directory.
+Two Node processes share one SQLite file (WAL + FTS5). A worker polls each
+employer board through a small adapter, normalizes and scores postings, and
+upserts them idempotently; the Astro SSR web process reads the same DB and
+serves HTML, JSON and an SSE stream. Seen state lives in `localStorage`; closed
+tabs are reached with Web Push. No accounts, no client framework, no scraping
+of aggregators.
 
-## 🧞 Commands
+## License / use
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Personal student project. Job data belongs to the employers; every listing links
+back to the original posting. See `docs/SOURCES.md` for the crawling policy.
