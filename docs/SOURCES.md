@@ -5,21 +5,46 @@ The launch set and exclusion reasons below were checked against the live site on
 endpoint in code without repeating the check. Employer career pages change ATS
 vendors without notice.
 
-The goal is **employers' own postings**, not aggregators. Prefer a public ATS
-API, then JSON-LD, then server-rendered HTML. Never plan around a headless
-browser unless a permitted, high-value source has no alternative.
+**Full inventory, browser requirements and anti-blocking playbook:
+[`docs/SOURCE-MATRIX.md`](SOURCE-MATRIX.md).** This file documents the direct
+employer contracts in detail.
 
-## 1. Launch set (enabled)
+The goal is **employers' own postings**, not aggregators. Prefer a public ATS
+API, then RSS/sitemap, then JSON-LD, then server-rendered HTML. Use the browser
+lane only when a permitted, high-value source has no alternative; see
+`SOURCE-MATRIX.md` §5 and §7.3.
+
+## 1. Launch set (documented contracts)
 
 | # | Employer | Where | Adapter | Endpoint / entry point | Robots | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | **Axis Communications** | Lund HQ | `workday` | `POST https://axis.wd3.myworkdayjobs.com/wday/cxs/axis/External_Career_Site/jobs` | Allowed (only `/refreshFacet/` disallowed; sitemap advertised) | API + detail |
 | 2 | **Alfa Laval** | Lund | `workday` | `POST https://alfalaval.wd3.myworkdayjobs.com/wday/cxs/alfalaval/Alfa_Laval_jobs/jobs` | Allowed (`/Alfa_Laval_jobs/` explicitly allowed) | API + detail |
-| 3 | **Ericsson** | Lund | `eightfold` | `GET https://jobs.ericsson.com/careers/sitemap_index.xml?domain=ericsson.com` → `sitemap.xml?domain=ericsson.com` | Allowed (`/careers`, sitemap; other paths disallowed) | Sitemap + detail JSON-LD |
+| 3 | **Ericsson** | Lund | `jsonld` (sitemap) | `GET https://jobs.ericsson.com/careers/sitemap_index.xml?domain=ericsson.com` → `sitemap.xml?domain=ericsson.com` | Allowed (`/careers`, sitemap; other paths disallowed) | Sitemap + detail JSON-LD |
 | 4 | **Qlik** | Lund | `eightfold` | `GET https://careerhub.qlik.com/careers/sitemap_index.xml?domain=qlik.com` → `sitemap.xml?domain=qlik.com` | Same Eightfold policy; sitemap path under `/careers` | Sitemap; detail not spot-checked |
 | 5 | **Massive Entertainment (Ubisoft)** | Malmö | `html` | `GET https://www.massive.se/career/jobs/` then `/job/<slug>-<id>/` | Allowed (`Disallow:` empty) | Listing + detail HTML |
 | 6 | **Lund University** | Lund | `varbi` | `GET https://lu.varbi.com/en/` | Allowed (only named SEO bots blocked) | Listing + detail HTML |
 | 7 | **Lunds kommun** | Lund | `varbi` | `GET https://lund.varbi.com/?s=1&o=1&ss=2&os=1` | Allowed (same policy) | Listing + detail HTML |
+
+Additional tier-1 sources verified in the matrix:
+
+| Source | Mode | Entry point | Yield | Note |
+| --- | --- | --- | --- | --- |
+| **Arm** | `jsonld` | `https://careers.arm.com/location/lund-skane-county-sweden-jobs/33099/2661886-3337385-2693678/4` | 15 Lund (3 interns, 6 graduates) | Only `/search-jobs/` and iCIMS are disallowed; sitemap/location/job pages are allowed |
+| **Tetra Pak** | `rss` | `https://jobs.tetrapak.com/sitemap.xml` | 13 Lund | RSS 2.0, 204 items; no dates |
+| **Huawei Sweden R&D** | `rss` | `https://huaweisweden.teamtailor.com/jobs.rss` | 8 Lund (6 master's theses, AI/6G/LLM) | Teamtailor RSS; `tt:city`; robots allows public jobs |
+| **Advenica** | `rss` | `https://advenica.teamtailor.com/jobs.rss` | 7 Malmö (Rust, FPGA, embedded, pentest) | Same Teamtailor contract; student relevance varies |
+| **Exjobb.com** | `jsonld` | `https://exjobb.com/ort/lund` | 41 Lund, 3 Malmö | Thesis offers; sitemap + `JobPosting` JSON-LD |
+| **Academic Work** | `html` | `https://www.academicwork.se/lediga-jobb/it` | 93 IT; 12 Malmö tech | Robots disallows `/api/`; use HTML |
+| **StudentConsulting** | `html` | `https://www.studentconsulting.com/sv/lediga-jobb/lund?city=118` | 20 Lund | Stable numeric ids; low-rate HTML |
+| **JobTech** | `jobtech` | `https://jobsearch.api.jobtechdev.se/search` | 760 Lund; 210 Data/IT | Secondary fallback; CC0; official API |
+
+**Implemented direct adapters:** Axis, Alfa Laval, Ericsson (`jsonld` over its
+sitemap), Arm, Exjobb, Huawei Sweden R&D, Advenica and Tetra Pak. JobTech is the
+secondary net for the remaining employers and the public sector. Qlik, Massive,
+Lund University, Lunds kommun, Academic Work and StudentConsulting remain
+documented contracts only; do not enable a half-finished scraper for them, and
+do not use Academic Work's robots-disallowed `/api/`.
 
 Notes:
 
@@ -192,7 +217,22 @@ Selectors: `a.js-jobs-row`, `h4.jobs__title`, `[data-sort="family"]`,
 - LU posts include PhD/faculty roles; the relevance profile must filter these.
   Lunds kommun posts are all Lund-area but mostly non-tech; filter by role.
 
-### 2.5 E.ON (do not enable yet)
+### 2.5 Teamtailor RSS (Huawei Sweden, Advenica)
+
+`GET https://<company>.teamtailor.com/jobs.rss` is a standard RSS 2.0 feed with
+Teamtailor namespaced fields:
+
+- `item/title`, `item/description` or `content:encoded`, `item/link`,
+  `item/pubDate`.
+- `tt:city`, `tt:address`, `tt:country`, `tt:department`.
+- External id: the trailing numeric id in `/jobs/<id>-<slug>`.
+- Robots: public job pages allowed; only `/app/`, `/messages/`,
+  `/jobs/internal/` are disallowed.
+
+Poll the feed; fetch a detail page only if the description needs more than the
+feed supplies (it usually does not).
+
+### 2.6 E.ON (do not enable yet)
 
 - The careers page links an RSS feed:
   `https://careers.eon.com/services/rss/category/?catid=3727901`.
@@ -207,15 +247,17 @@ Selectors: `a.js-jobs-row`, `h4.jobs__title`, `[data-sort="family"]`,
 
 | Employer / source | Why | What would change it |
 | --- | --- | --- |
-| **Sony (Lund)** | `sony.com`/`sony.se` career pages return `403 Access Denied`; no verified public endpoint | A permitted ATS board or written permission |
-| **Arm (Lund)** | `careers.arm.com/robots.txt` disallows `/search-jobs/`, the only listing path; AJAX endpoint needs browser payload | A permitted API/feed or permission |
+| **Sony (Lund)** | `sony.com`/`sony.se` return `403`; the Workday board `sonyglobal/Sony_Europe_Careers` is API-allowed but currently exposes 29 jobs and **0 Lund** (an indexed Lund thesis page is inconsistent/stale). Browser discovery only; do not scrape iCIMS. | A live Lund role on the Workday board, or a permitted feed |
+| **Arm iCIMS apply host** | `earlycareers-arm.icims.com/robots.txt` is `Disallow: /`; use the allowed Arm location/sitemap JSON-LD instead and link out | Written permission |
 | **SmartRecruiters API** (`api.smartrecruiters.com`) | `robots.txt` allows only `LinkedInBot`; disallows everyone else | Written permission; use employer-owned HTML until then |
 | **AFRY direct SR API** | Same upstream SmartRecruiters policy, even though `afry.com` itself is allowed | Use `afry.com/api/afp-hr-smartrecruiteres-job-list` only after reviewing its terms |
-| **Tetra Pak** | SuccessFactors, no machine-readable endpoint verified; SmartRecruiters board is stale (2018) | A verified permitted endpoint (search page HTML is the likely route) |
+| **LTH `/exjobb` API** | `api.lth.lu.se/exjobb/projects` returns `401` (token required); no public company-proposal catalog | University-sanctioned feed; use Exjobb.com meanwhile |
+| **JobTeaser / CareerHub** | Redirects to LU SSO; no public feed | University-sanctioned feed |
 | **LinkedIn / Indeed / Glassdoor** | Aggregators, ToS prohibit scraping, and they are not the employer's own page | Never |
 | **Consid / Knowit / Sigma / Combitech** | No ATS endpoint detected; SPAs or blocked paths | Discover a public JSON/HTML feed (see §4) |
 
-Arm and Sony are major Lund employers, so this hurts coverage. Re-check them
+Sony, the Arm iCIMS apply host and the LU-gated thesis portal remain blocked;
+Arm itself is now covered via its allowed sitemap/location pages. Re-check Sony
 quarterly; do not work around a block.
 
 ## 4. Discovery playbook (adding a source)
@@ -302,17 +344,18 @@ This table is a starting point, not permission. Always check the live
 
 Ordered by expected value to Lund computer-engineering students:
 
-1. **Tetra Pak** (Lund) — verify the SuccessFactors search HTML and a stable
-   listing path.
-2. **ESS / MAX IV** (Lund) — research their ATS (likely Varbi/ReachMee); strong
-   software/engineering thesis and student roles.
-3. **Sony** and **Arm** (Lund) — only with permission/a permitted feed.
-4. **Consultancies** (AFRY, Consid, Knowit, Sigma Connectivity, Combitech) —
+1. **ESS / MAX IV** (Lund) — ESS uses ReachMee (2 jobs, no student today);
+   MAX IV's student roles appear in the LU Varbi feed (dedupe by `jobID`).
+2. **Sony** — the Workday board is allowed but currently has no Lund roles; the
+   indexed thesis page is inconsistent. Re-check quarterly; browser discovery
+   only.
+3. **Consultancies** (AFRY, Consid, Knowit, Sigma Connectivity, Combitech) —
    lower signal, but good for internships; AFRY's own JSON proxy is the first
    candidate.
-5. **Baxter/Gambro, NKT, Perstorp** and other Skåne employers — use the
+4. **Baxter/Gambro, NKT, Perstorp** and other Skåne employers — use the
    playbook; do not add without a verified endpoint.
-6. **E.ON** — revisit when a permitted feed shows Sweden openings.
+5. **E.ON** — revisit when a permitted feed shows Sweden openings.
 
-The current launch set is deliberately small and verified. Coverage grows by
-the checklist, not by guessing endpoints.
+The portfolio is tiered: a small set of employer-owned sources, a public-sector
+layer, and JobTech as a secondary coverage net. Coverage grows by the checklist,
+not by guessing endpoints.

@@ -1,0 +1,55 @@
+---
+import Layout from '../components/Layout.astro';
+import { getConfig } from '../lib/config';
+
+export const prerender = false;
+
+const contactEmail = getConfig().contactEmail;
+---
+
+<Layout title="About — Lund CE Jobs" description="How Lund CE Jobs collects and displays student tech jobs.">
+  <article class="detail">
+    <p class="eyebrow">About</p>
+    <h1>A focused job board for Lund.</h1>
+    <p class="lead">
+      Lund CE Jobs collects summer jobs, internships, part-time roles and thesis
+      projects that are relevant to Computer Engineering students in Lund. It
+      links every listing back to the employer's original posting.
+    </p>
+
+    <h2>How it works</h2>
+    <p>
+      A worker polls a small set of employer career pages and applicant-tracking
+      systems. Listings are normalized, deduplicated and scored against a student
+      relevance profile. The site stores the posting title, description,
+      keywords, location, original link and dates — nothing about you.
+    </p>
+
+    <h2>Privacy</h2>
+    <p>
+      There are no accounts. Which jobs you have opened is stored only in your
+      browser. Web Push subscriptions are anonymous and can be removed at any
+      time; they contain no name or email address.
+    </p>
+    <p class="muted small">
+      On iPhone and iPad, Web Push requires adding the site to the Home Screen
+      first (iOS 16.4 or later).
+    </p>
+
+    <h2>Corrections and takedown</h2>
+    <p>
+      Job data belongs to the employers. If you are an employer and want a
+      listing corrected or removed, contact the site operator at
+      {contactEmail ? (
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+      ) : (
+        'the address in the crawler User-Agent'
+      )}.
+    </p>
+
+    <p class="muted small">
+      This is a personal student project, not an official Lund University
+      service.
+    </p>
+  </article>
+</Layout>

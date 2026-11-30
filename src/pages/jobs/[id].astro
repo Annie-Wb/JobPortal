@@ -1,0 +1,108 @@
+---
+import Layout from '../../components/Layout.astro';
+import SeenBootstrap from '../../components/SeenBootstrap.astro';
+import { getDatabase } from '../../lib/db';
+import { getJob } from '../../lib/jobs';
+import type { EmploymentType } from '../../lib/types';
+
+export const prerender = false;
+
+const id = Number(Astro.params.id);
+const job = Number.isInteger(id) ? getJob(getDatabase(), id) : null;
+
+if (!job) {
+  Astro.response.status = 404;
+}
+
+const TYPE_LABELS: Record<EmploymentType, string> = {
+  summer: 'Summer job',
+  internship: 'Internship',
+  part_time: 'Part-time',
+  thesis: 'Thesis',
+  trainee: 'Trainee',
+  full_time: 'Full-time',
+  other: 'Other',
+  unknown: 'Job',
+};
+
+function formatDate(timestamp: number | null, withTime = false): string {
+  if (!timestamp) return '';
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
+    timeZone: 'Europe/Stockholm',
+  }).format(new Date(timestamp));
+}
+
+const now = Date.now();
+const expired = job
+  ? job.status === 'expired' || (job.deadlineAt !== null && job.deadlineAt <= now)
+  : false;
+const applyUrl = job?.applyUrl ?? job?.url ?? '#';
+---
+
+{job ? (
+  <Layout title={`${job.title} — ${job.company}`} description={job.description.slice(0, 160)}>
+    <article class="detail" data-job-detail={job.id}>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">← All jobs</a>
+      </nav>
+
+      {expired && (
+        <p class="notice notice-warning">
+          This job is expired or its deadline has passed. The original posting
+          is still linked below.
+        </p>
+      )}
+
+      <header class="detail-header">
+        <p class="job-company">{job.company}</p>
+        <h1>{job.title}</h1>
+        <ul class="job-meta" aria-label="Job details">
+          {job.location && <li>{job.location}</li>}
+          <li>{TYPE_LABELS[job.employmentType]}</li>
+          {job.workMode && <li>{job.workMode}</li>}
+          {job.publishedAt && <li>Posted {formatDate(job.publishedAt)}</li>}
+          {job.deadlineAt && <li>Deadline {formatDate(job.deadlineAt)}</li>}
+        </ul>
+        {job.keywords.length > 0 && (
+          <ul class="tag-list" aria-label="Keywords">
+            {job.keywords.map((keyword) => <li>{keyword}</li>)}
+          </ul>
+        )}
+      </header>
+
+      <div class="detail-actions">
+        <a class="button button-primary" href={applyUrl} target="_blank" rel="noopener noreferrer">
+          View original posting
+        </a>
+        <a class="button button-quiet" href={job.url} target="_blank" rel="noopener noreferrer">
+          Employer page
+        </a>
+      </div>
+
+      <section class="detail-body" aria-label="Job description">
+        <h2>Description</h2>
+        {job.description ? (
+          <div class="long-text">{job.description}</div>
+        ) : (
+          <p class="muted">No description was provided. See the original posting.</p>
+        )}
+      </section>
+
+      <p class="muted small">
+        Source: {job.sourceId} · Last seen {formatDate(job.lastSeenAt, true)}
+      </p>
+    </article>
+    <SeenBootstrap />
+  </Layout>
+) : (
+  <Layout title="Job not found — Lund CE Jobs">
+    <div class="empty-state">
+      <h1>Job not found</h1>
+      <p>This posting may have been removed. <a href="/">Browse current jobs</a>.</p>
+    </div>
+  </Layout>
+)}

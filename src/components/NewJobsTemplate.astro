@@ -1,0 +1,18 @@
+<template id="new-job-template">
+  <article class="job-card" data-job-id="">
+    <div class="job-card-main">
+      <p class="job-company">
+        <span data-field="company"></span>
+        <span class="badge badge-new" data-new-badge>New</span>
+      </p>
+      <h2 class="job-title">
+        <a data-field="title" href="#"></a>
+      </h2>
+      <ul class="job-meta" data-field="meta" aria-label="Job details"></ul>
+      <ul class="tag-list" data-field="tags" aria-label="Keywords"></ul>
+    </div>
+    <div class="job-card-action">
+      <a class="button button-quiet" data-field="view" href="#">View</a>
+    </div>
+  </article>
+</template>

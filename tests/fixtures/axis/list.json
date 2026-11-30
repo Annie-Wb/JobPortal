@@ -1,0 +1,35 @@
+{
+  "total": 3,
+  "jobPostings": [
+    {
+      "title": "Senior Software Engineer - Edge Video Analytics",
+      "externalPath": "/job/Sweden---Lund/Senior-Software-Engineer---Edge-Video-Analytics_R-124399",
+      "locationsText": "Sweden - Lund",
+      "postedOn": "Posted 3 Days Ago",
+      "remoteType": "On-Site",
+      "bulletFields": [
+        "R-124399"
+      ]
+    },
+    {
+      "title": "Project Manager Electronic Platforms",
+      "externalPath": "/job/Sweden---Lund/Project-Manager-Electronic-Platforms_R-124400",
+      "locationsText": "Sweden - Lund",
+      "postedOn": "Posted 4 Days Ago",
+      "remoteType": "On-Site",
+      "bulletFields": [
+        "R-124400"
+      ]
+    },
+    {
+      "title": "Mechanical Design Engineer, Production Hardware Development",
+      "externalPath": "/job/Sweden---Lund/Mechanical-Design-Engineer--Production-Hardware-Development_R-124395",
+      "locationsText": "Sweden - Lund",
+      "postedOn": "Posted 5 Days Ago",
+      "remoteType": "On-Site",
+      "bulletFields": [
+        "R-124395"
+      ]
+    }
+  ]
+}

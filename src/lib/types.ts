@@ -43,11 +43,22 @@ export type SourceAdapterId =
   | 'personio'
   | 'recruitee'
   | 'eightfold'
+  | 'jobtech'
   | 'talentech'
   | 'varbi'
   | 'rss'
   | 'jsonld'
   | 'html';
+
+/**
+ * Primary = employer-owned board (the canonical posting). Secondary = an
+ * aggregator/fallback (JobTech, Offentliga jobb). Secondary rows are skipped
+ * when a primary job with the same fingerprint already exists.
+ */
+export type SourceTier = 'primary' | 'secondary';
+
+/** HTTP is the default; `browser` is a last-resort lane for JS/403 pages. */
+export type FetchMode = 'http' | 'browser';
 
 /** One employer board. Lives in code (src/lib/sources/registry.ts), not env. */
 export interface SourceConfig {
@@ -61,6 +72,10 @@ export interface SourceConfig {
   /** Human-facing careers page for attribution and "view all" links. */
   homepageUrl?: string;
   enabled?: boolean;
+  /** `primary` (default) or `secondary` aggregator fallback. */
+  tier?: SourceTier;
+  /** `http` (default) or `browser`; browser sources run in a separate lane. */
+  fetchMode?: FetchMode;
   /** Poll interval in seconds. Default 300; 600 for large boards; never below 60. */
   intervalSeconds?: number;
   /** Adapter-specific configuration (tenant, site, board token, filters). */
@@ -82,6 +97,8 @@ export interface RawJob {
   /** Stable ATS id (or `url:<sha256>` computed by the adapter). Required. */
   externalId: string;
   title: string;
+  /** Actual employer when it differs from the registry source (e.g. JobTech). */
+  company?: string;
   /** Public posting URL, absolute. Required: it is the dedupe safety net. */
   url: string;
   applyUrl?: string;
@@ -144,10 +161,52 @@ export interface IngestResult {
   /** Newly inserted, relevant, active, student-type jobs; used for notifications. */
   newJobIds: number[];
   error?: string;
+  /** Operational label for failures; mirrors last_error classification. */
+  blockType?: string;
+  zeroParse?: boolean;
 }
 
 /** HTTP client handed to adapters; core adds timeout, retry and politeness. */
 export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>;
+
+/** Result of rendering one public page in the browser lane. */
+export interface BrowserResult {
+  status: number;
+  finalUrl: string;
+  html: string;
+}
+
+/** Result of a focused browser extraction. */
+export interface BrowserExtractResult<T = unknown> {
+  status: number;
+  finalUrl: string;
+  value: T;
+}
+
+/**
+ * Isolated browser fetcher. Only sources with `fetchMode: 'browser'` receive
+ * one; it is not a general-purpose HTTP client and never bypasses a login,
+ * captcha or robots disallow.
+ */
+export interface BrowserFetcher {
+  /** Rendered HTML. Fails on pages whose DOM exceeds the browse value limit. */
+  get(
+    url: string,
+    options?: { timeoutMs?: number; waitMs?: number },
+  ): Promise<BrowserResult>;
+  /**
+   * Render and run a focused extraction in the page. `body` is an async function
+   * body evaluated with DOM globals (`document`, `window`), not `page`; return a
+   * small JSON-serializable value (links, JSON-LD, row data), never the DOM.
+   */
+  extract<T = unknown>(
+    url: string,
+    body: string,
+    options?: { timeoutMs?: number; waitMs?: number },
+  ): Promise<BrowserExtractResult<T>>;
+  /** Release the browser/context on worker shutdown. */
+  close?(): Promise<void>;
+}
 
 export interface AdapterLogger {
   debug(message: string, fields?: Record<string, unknown>): void;
@@ -174,6 +233,8 @@ export interface FetchContext {
   knownExternalIds: ReadonlySet<string>;
   /** True on bootstrap and on the periodic full-refresh run. */
   refreshDetails: boolean;
+  /** Present only for sources configured with `fetchMode: 'browser'`. */
+  browser?: BrowserFetcher;
   signal: AbortSignal;
 }
 
@@ -199,6 +260,9 @@ export interface FetchResult {
    * successful no-op run and must not touch, expire or re-notify any row.
    */
   notModified?: boolean;
+  /** New conditional-GET state to persist after a successful run. */
+  etag?: string | null;
+  lastModified?: string | null;
 }
 
 /** List item returned by GET /api/jobs. Deliberately excludes `description`. */
@@ -295,6 +359,16 @@ export interface PushPayload {
 export interface AppConfig {
   databasePath: string;
   siteUrl: string;
+  host: string;
+  port: number;
+  trustedHosts: string[];
+  /** Public contact for the About/takedown page; null until configured. */
+  contactEmail: string | null;
+  browserBackend: 'browse' | 'playwright';
+  browserBin: string;
+  browserTimeoutMs: number;
+  browserProfileDir: string;
+  playwrightExecutablePath: string | null;
   vapidPublicKey: string | null;
   vapidPrivateKey: string | null;
   vapidSubject: string;

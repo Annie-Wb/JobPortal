@@ -1,0 +1,439 @@
+{
+  "total": {
+    "value": 3
+  },
+  "hits": [
+    {
+      "relevance": 1.0,
+      "id": "31746229",
+      "external_id": null,
+      "original_id": null,
+      "label": [],
+      "webpage_url": "https://arbetsformedlingen.se/platsbanken/annonser/31746229",
+      "logo_url": "https://arbetsformedlingen.se/rest/employer-logo-api/api/v1/organisation/5560566258/logotyper/logo.png",
+      "headline": "Baseband System Developer",
+      "application_deadline": "2026-11-29T23:59:59",
+      "number_of_vacancies": 1,
+      "description": {
+        "text": "Company description:\nEricsson AB\nJob description:   Join our Team   About this opportunity:\n Join Ericsson\u2019s Business Network Engineering Unit as a Baseband System Developer. You\u2019ll work with a group focused on driving systemization and innovation for next-generation Radio Access Network products, emphasizing baseband algorithms and the development of cutting-edge wireless technologies, including signal processing and multi-antenna systems. \u00a0Our culture values inclusivity, collaboration, and innovation, with empathy and diversity as cornerstones. Team members are encouraged to express ideas and contribute to co-creation in a speak-up environment. You will collaborate globally with engineering, product, and standards teams and have opportunities to influence technical direction and industry standards. Success in this role will be demonstrated by delivering clear technical direction, driving measurable improvements in network performance and efficiency, and contributing to product KPIs and industry standards.\u00a0\n \u00a0\n What you will do:\n \u2022 \u00a0 \u00a0Lead systemization for next-generation Radio Access Network products: define system requirements, drive feature development, and align technical roadmaps.\u00a0\u2022 \u00a0 \u00a0Design, optimize, and validate physical layer (L1) and radio resource management (RRM) algorithms, focusing on digital signal processing, MIMO, and beamforming strategies.\u00a0\u2022 \u00a0 \u00a0Conduct advanced link-level and network-level system studies to evaluate and improve wireless network performance and efficiency for 5G/6G.\u00a0\u2022 \u00a0 \u00a0Develop and refine software simulations and tools (link- and network-level) to assess designs and guide product decisions.\u00a0\u2022 \u00a0 \u00a0Collaborate with cross-functional and global teams to ensure seamless system integration, strategic alignment, and delivery of high-impact features.\u00a0\u2022 \u00a0 \u00a0Contribute to defining and influencing 5G/6G standards, represent technical direction in cross-team forums, and mentor/guide teammates to grow capabilities.\u00a0\u2022 \u00a0 \u00a0Deliver systemization artifacts such as requirements and architectures that accelerate product delivery and support successful feature integration.\u00a0\n \u00a0\n The skills you bring:\n \u2022 \u00a0 \u00a06-8+ years of experience in wireless systems engineering, focusing on 5G/6G and RAN systemization with demonstrated technical direction and strategic alignment experience.\u00a0\u2022 \u00a0 \u00a0Deep expertise in communications theory, digital signal processing, MIMO, and beamforming techniques.\u00a0\u2022 \u00a0 \u00a0Strong experience with simulation environments and tools for link- and network-level evaluation.\u00a0\u2022 \u00a0 \u00a0Proven analytical, problem-solving, and innovation-driven mindset with a track record of delivering system-level improvements that positively impact product KPIs.\u00a0\u2022 \u00a0 \u00a0Demonstrated leadership, mentorship, and ability to work effectively across cross-functional and geographically distributed teams.\u00a0\u2022 \u00a0 \u00a0Education: Master\u00b4s degree in Computer Science, Electrical Engineering, Telecommunications, or a closely related discipline.\u00a0\n Nice-to-Have Skills:\u00a0\u2022 \u00a0 \u00a0Agile/Lean product development practices.\u00a0\u2022 \u00a0 \u00a0Strong interpersonal skills and proven cross-team collaboration capabilities.",
+        "text_formatted": "Company description:<p>Ericsson AB</p>Job description:   Join our Team   <p><strong>About this opportunity:</strong></p> <p>Join Ericsson\u2019s Business Network Engineering Unit as a Baseband System Developer. You\u2019ll work with a group focused on driving systemization and innovation for next-generation Radio Access Network products, emphasizing baseband algorithms and the development of cutting-edge wireless technologies, including signal processing and multi-antenna systems. \u00a0Our culture values inclusivity, collaboration, and innovation, with empathy and diversity as cornerstones. Team members are encouraged to express ideas and contribute to co-creation in a speak-up environment. You will collaborate globally with engineering, product, and standards teams and have opportunities to influence technical direction and industry standards. Success in this role will be demonstrated by delivering clear technical direction, driving measurable improvements in network performance and efficiency, and contributing to product KPIs and industry standards.\u00a0</p> <p>\u00a0</p> <p><strong>What you will do:</strong></p> <p>\u2022 \u00a0 \u00a0Lead systemization for next-generation Radio Access Network products: define system requirements, drive feature development, and align technical roadmaps.\u00a0\u2022 \u00a0 \u00a0Design, optimize, and validate physical layer (L1) and radio resource management (RRM) algorithms, focusing on digital signal processing, MIMO, and beamforming strategies.\u00a0\u2022 \u00a0 \u00a0Conduct advanced link-level and network-level system studies to evaluate and improve wireless network performance and efficiency for 5G/6G.\u00a0\u2022 \u00a0 \u00a0Develop and refine software simulations and tools (link- and network-level) to assess designs and guide product decisions.\u00a0\u2022 \u00a0 \u00a0Collaborate with cross-functional and global teams to ensure seamless system integration, strategic alignment, and delivery of high-impact features.\u00a0\u2022 \u00a0 \u00a0Contribute to defining and influencing 5G/6G standards, represent technical direction in cross-team forums, and mentor/guide teammates to grow capabilities.\u00a0\u2022 \u00a0 \u00a0Deliver systemization artifacts such as requirements and architectures that accelerate product delivery and support successful feature integration.\u00a0</p> <p>\u00a0</p> <p><strong>The skills you bring:</strong></p> <p>\u2022 \u00a0 \u00a06-8+ years of experience in wireless systems engineering, focusing on 5G/6G and RAN systemization with demonstrated technical direction and strategic alignment experience.\u00a0\u2022 \u00a0 \u00a0Deep expertise in communications theory, digital signal processing, MIMO, and beamforming techniques.\u00a0\u2022 \u00a0 \u00a0Strong experience with simulation environments and tools for link- and network-level evaluation.\u00a0\u2022 \u00a0 \u00a0Proven analytical, problem-solving, and innovation-driven mindset with a track record of delivering system-level improvements that positively impact product KPIs.\u00a0\u2022 \u00a0 \u00a0Demonstrated leadership, mentorship, and ability to work effectively across cross-functional and geographically distributed teams.\u00a0\u2022 \u00a0 \u00a0Education: Master\u00b4s degree in Computer Science, Electrical Engineering, Telecommunications, or a closely related discipline.\u00a0</p> <p>Nice-to-Have Skills:\u00a0\u2022 \u00a0 \u00a0Agile/Lean product development practices.\u00a0\u2022 \u00a0 \u00a0Strong interpersonal skills and proven cross-team collaboration capabilities.\u00a0</p> <p>\u00a0</p>",
+        "company_information": null,
+        "needs": null,
+        "requirements": null,
+        "conditions": null
+      },
+      "employment_type": {
+        "concept_id": "PFZr_Syz_cUq",
+        "label": "Vanlig anst\u00e4llning",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_type": {
+        "concept_id": "oG8G_9cW_nRf",
+        "label": "Fast m\u00e5nads- vecko- eller timl\u00f6n",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_description": null,
+      "duration": {
+        "concept_id": "a7uU_j21_mkL",
+        "label": "Tills vidare",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "working_hours_type": {
+        "concept_id": "6YE1_gAC_R2G",
+        "label": "Heltid",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "scope_of_work": {
+        "min": 100,
+        "max": 100
+      },
+      "access": null,
+      "employer": {
+        "phone_number": null,
+        "email": null,
+        "url": "www.ericsson.com",
+        "organization_number": "5560566258",
+        "name": "Ericsson AB",
+        "workplace": "Ericsson AB"
+      },
+      "application_details": {
+        "information": null,
+        "reference": "792845-44580162",
+        "email": null,
+        "via_af": false,
+        "url": "https://ericsson-ab.contactrh.com/jobs/9669/44580162",
+        "other": null
+      },
+      "experience_required": true,
+      "access_to_own_car": false,
+      "driving_license_required": false,
+      "driving_license": null,
+      "occupation": {
+        "concept_id": "fg7B_yov_smw",
+        "label": "Systemutvecklare/Programmerare",
+        "legacy_ams_taxonomy_id": "2419"
+      },
+      "occupation_group": {
+        "concept_id": "DJh5_yyF_hEM",
+        "label": "Mjukvaru- och systemutvecklare m.fl.",
+        "legacy_ams_taxonomy_id": "2512"
+      },
+      "occupation_field": {
+        "concept_id": "apaJ_2ja_LuF",
+        "label": "Data/IT",
+        "legacy_ams_taxonomy_id": "3"
+      },
+      "workplace_model": {
+        "concept_id": null,
+        "label": null
+      },
+      "workplace_address": {
+        "municipality": "Lund",
+        "municipality_code": "1281",
+        "municipality_concept_id": "muSY_tsR_vDZ",
+        "region": "Sk\u00e5ne l\u00e4n",
+        "region_code": "12",
+        "region_concept_id": "CaRE_1nn_cSU",
+        "country": "Sverige",
+        "country_code": "199",
+        "country_concept_id": "i46j_HmG_v64",
+        "street_address": null,
+        "postcode": "22362",
+        "city": "Lund",
+        "coordinates": [
+          13.208947065223745,
+          55.71249389265356
+        ]
+      },
+      "workplace_addresses": [
+        {
+          "municipality": "Lund",
+          "municipality_code": "1281",
+          "municipality_concept_id": "muSY_tsR_vDZ",
+          "region": "Sk\u00e5ne l\u00e4n",
+          "region_code": "12",
+          "region_concept_id": "CaRE_1nn_cSU",
+          "country": "Sverige",
+          "country_code": "199",
+          "country_concept_id": "i46j_HmG_v64",
+          "street_address": null,
+          "postcode": "22362",
+          "city": "Lund",
+          "coordinates": [
+            13.208947065223745,
+            55.71249389265356
+          ]
+        }
+      ],
+      "must_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [],
+        "education": [],
+        "education_level": []
+      },
+      "nice_to_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [],
+        "education": [],
+        "education_level": []
+      },
+      "application_contacts": [],
+      "publication_date": "2026-11-18T10:25:13",
+      "last_publication_date": "2026-11-29T23:59:59",
+      "removed": false,
+      "removed_date": null,
+      "source_type": "VIA_JOBPOSTING",
+      "timestamp": 1794993913041
+    },
+    {
+      "relevance": 1.0,
+      "id": "31741031",
+      "external_id": null,
+      "original_id": null,
+      "label": [],
+      "webpage_url": "https://arbetsformedlingen.se/platsbanken/annonser/31741031",
+      "logo_url": "https://arbetsformedlingen.se/rest/employer-logo-api/api/v1/organisation/5560566258/logotyper/logo.png",
+      "headline": "Validation Engineer",
+      "application_deadline": "2026-12-01T23:59:59",
+      "number_of_vacancies": 1,
+      "description": {
+        "text": "Company description:\nEricsson AB\nJob description:   Join our Team   About this opportunity:\n Are you an experienced IC Validation Engineer ready to make an impact? Join our dedicated IC validation team within the PEU Silicon. You will play a key role based in Lund Sweden in validating and verifying state-of-art ASIC\u2019s that are shaping the future.\n This opportunity involves the entire process: from developing IC validation frameworks and executing electrical measurements to support product integration.\n We\u2019re looking for a collaborative, solution-oriented team player who\u2019s also self-motivated and ready to mentor others. You approach challenges with an innovative mindset, always open to new ideas and improvements. If you\u2019re passionate about pushing the boundaries of IC validation and thrive in a collaborative, forward-thinking environment, this role is for you!\n \u00a0\n What you will do:\n  Validate high-quality and high-performance IC products to meet rigorous standards, as well as customer expectations.\n Customize test scripts and test programs, specify test boards requirements, and create validation plans for new devices.\n Contribute to bring-up activities for new ICs, including initial manual debugging and investigations.\n Perform core electrical and functional validation measurements over PVT, perform power correlation exercises, and performance testing.\n Troubleshoot technical issues and provide expert customer support when needed.\n Drive continuous improvements in processes, product quality, and validation methods.\n Coordinate the collaborations within global ASIC validation team\n  \nThe skills you bring:\n  Extensive experience with at least 6+ years in electrical validation and component-level functional verification, with strong hands-on expertise in lab setups and equipment.\n Bachelor\u2019s or Master\u2019s degree in Computer or Electrical Engineering, or an equivalent technical field.\n Proficiency in scripting languages like Python, Matlab, and knowledge of programming languages like C and C++. Experience in code repository management Git.\n Deep knowledge of ASICs, FPGAs, and hardware test setups, with proven ability to design and troubleshoot complex validation processes.\n Technical expertise in the technical areas, like SERDES, Ethernet, PCIe, CPRI, DDR, Power, Clock, I3C, etc.\n Strong analytical skills, capable of interpreting validation data, diagnosing issues, and deriving actionable insights to enhance product quality and performance.\n Clear communication skills in both written and spoken English, with an ability to document technical findings effectively and collaborate across teams.\n  \n\u00a0\n Strong plus\n  Knowledge of Ericsson ASIC architecture, functionalities\n Experience of design, verification and validation of Ericsson ASIC\n Experience with Ericsson Radio or RAN-Compute HW/SW product development and validation",
+        "text_formatted": "Company description:<p>Ericsson AB</p>Job description:   Join our Team   <p><strong>About this opportunity:</strong></p> <p>Are you an experienced IC Validation Engineer ready to make an impact? Join our dedicated IC validation team within the PEU Silicon. You will play a key role based in Lund Sweden in validating and verifying state-of-art ASIC\u2019s that are shaping the future.</p> <p>This opportunity involves the entire process: from developing IC validation frameworks and executing electrical measurements to support product integration.</p> <p>We\u2019re looking for a collaborative, solution-oriented team player who\u2019s also self-motivated and ready to mentor others. You approach challenges with an innovative mindset, always open to new ideas and improvements. If you\u2019re passionate about pushing the boundaries of IC validation and thrive in a collaborative, forward-thinking environment, this role is for you!</p> <p>\u00a0</p> <p><strong>What you will do:</strong></p> <ul> <li>Validate high-quality and high-performance IC products to meet rigorous standards, as well as customer expectations.</li> <li>Customize test scripts and test programs, specify test boards requirements, and create validation plans for new devices.</li> <li>Contribute to bring-up activities for new ICs, including initial manual debugging and investigations.</li> <li>Perform core electrical and functional validation measurements over PVT, perform power correlation exercises, and performance testing.</li> <li>Troubleshoot technical issues and provide expert customer support when needed.</li> <li>Drive continuous improvements in processes, product quality, and validation methods.</li> <li>Coordinate the collaborations within global ASIC validation team</li> </ul> <p><strong>The skills you bring:</strong></p> <ul> <li>Extensive experience with at least 6+ years in electrical validation and component-level functional verification, with strong hands-on expertise in lab setups and equipment.</li> <li>Bachelor\u2019s or Master\u2019s degree in Computer or Electrical Engineering, or an equivalent technical field.</li> <li>Proficiency in scripting languages like Python, Matlab, and knowledge of programming languages like C and C++. Experience in code repository management Git.</li> <li>Deep knowledge of ASICs, FPGAs, and hardware test setups, with proven ability to design and troubleshoot complex validation processes.</li> <li>Technical expertise in the technical areas, like SERDES, Ethernet, PCIe, CPRI, DDR, Power, Clock, I3C, etc.</li> <li>Strong analytical skills, capable of interpreting validation data, diagnosing issues, and deriving actionable insights to enhance product quality and performance.</li> <li>Clear communication skills in both written and spoken English, with an ability to document technical findings effectively and collaborate across teams.</li> </ul> <p><strong>\u00a0</strong></p> <p><strong>Strong plus</strong></p> <ul> <li>Knowledge of Ericsson ASIC architecture, functionalities</li> <li>Experience of design, verification and validation of Ericsson ASIC</li> <li>Experience with Ericsson Radio or RAN-Compute HW/SW product development and validation</li> </ul> <p>\u00a0</p>",
+        "company_information": null,
+        "needs": null,
+        "requirements": null,
+        "conditions": null
+      },
+      "employment_type": {
+        "concept_id": "PFZr_Syz_cUq",
+        "label": "Vanlig anst\u00e4llning",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_type": {
+        "concept_id": "oG8G_9cW_nRf",
+        "label": "Fast m\u00e5nads- vecko- eller timl\u00f6n",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_description": null,
+      "duration": {
+        "concept_id": "a7uU_j21_mkL",
+        "label": "Tills vidare",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "working_hours_type": {
+        "concept_id": "6YE1_gAC_R2G",
+        "label": "Heltid",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "scope_of_work": {
+        "min": 100,
+        "max": 100
+      },
+      "access": null,
+      "employer": {
+        "phone_number": null,
+        "email": null,
+        "url": "www.ericsson.com",
+        "organization_number": "5560566258",
+        "name": "Ericsson AB",
+        "workplace": "Ericsson AB"
+      },
+      "application_details": {
+        "information": null,
+        "reference": "794299-44578402",
+        "email": null,
+        "via_af": false,
+        "url": "https://ericsson-ab.contactrh.com/jobs/9669/44578402",
+        "other": null
+      },
+      "experience_required": true,
+      "access_to_own_car": false,
+      "driving_license_required": false,
+      "driving_license": null,
+      "occupation": {
+        "concept_id": "fg7B_yov_smw",
+        "label": "Systemutvecklare/Programmerare",
+        "legacy_ams_taxonomy_id": "2419"
+      },
+      "occupation_group": {
+        "concept_id": "DJh5_yyF_hEM",
+        "label": "Mjukvaru- och systemutvecklare m.fl.",
+        "legacy_ams_taxonomy_id": "2512"
+      },
+      "occupation_field": {
+        "concept_id": "apaJ_2ja_LuF",
+        "label": "Data/IT",
+        "legacy_ams_taxonomy_id": "3"
+      },
+      "workplace_model": {
+        "concept_id": null,
+        "label": null
+      },
+      "workplace_address": {
+        "municipality": "Lund",
+        "municipality_code": "1281",
+        "municipality_concept_id": "muSY_tsR_vDZ",
+        "region": "Sk\u00e5ne l\u00e4n",
+        "region_code": "12",
+        "region_concept_id": "CaRE_1nn_cSU",
+        "country": "Sverige",
+        "country_code": "199",
+        "country_concept_id": "i46j_HmG_v64",
+        "street_address": null,
+        "postcode": "22362",
+        "city": "Lund",
+        "coordinates": [
+          13.208947065223745,
+          55.71249389265356
+        ]
+      },
+      "workplace_addresses": [
+        {
+          "municipality": "Lund",
+          "municipality_code": "1281",
+          "municipality_concept_id": "muSY_tsR_vDZ",
+          "region": "Sk\u00e5ne l\u00e4n",
+          "region_code": "12",
+          "region_concept_id": "CaRE_1nn_cSU",
+          "country": "Sverige",
+          "country_code": "199",
+          "country_concept_id": "i46j_HmG_v64",
+          "street_address": null,
+          "postcode": "22362",
+          "city": "Lund",
+          "coordinates": [
+            13.208947065223745,
+            55.71249389265356
+          ]
+        }
+      ],
+      "must_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [],
+        "education": [],
+        "education_level": []
+      },
+      "nice_to_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [],
+        "education": [],
+        "education_level": []
+      },
+      "application_contacts": [],
+      "publication_date": "2026-11-17T11:25:06",
+      "last_publication_date": "2026-12-01T23:59:59",
+      "removed": false,
+      "removed_date": null,
+      "source_type": "VIA_JOBPOSTING",
+      "timestamp": 1794911106919
+    },
+    {
+      "relevance": 1.0,
+      "id": "31788395",
+      "external_id": null,
+      "original_id": null,
+      "label": [],
+      "webpage_url": "https://arbetsformedlingen.se/platsbanken/annonser/31788395",
+      "logo_url": "https://arbetsformedlingen.se/rest/employer-logo-api/api/v1/organisation/5560566258/logotyper/logo.png",
+      "headline": "Strategic Product Manager",
+      "application_deadline": "2026-12-08T23:59:59",
+      "number_of_vacancies": 1,
+      "description": {
+        "text": "Company description:\nEricsson AB\nJob description:   Join our Team  About this opportunity: \nJoin the vibrant and innovative team at Ericsson as part of our Strategic Product Management. This pivotal role takes our products from strategy through to end-of-life, balancing market expectations, working capital considerations, profitability, and Ericsson's wider strategy. We welcome applications for positions such as Strategic Product Manager, Solution Manager, Release Product Manager, Partner Product Manager, Life Cycle Manager, and Service Product Manager.\n What you will do: \n- Develop strategies and oversee performance for our products.\n - Cultivate solid working relationships with stakeholders and manage solution capability readiness.\n - Oversee business solutions and manage their discontinuation, while ensuring the delivery models and customer challenge materials.\n - Ensure proper product lifecycle management and monitor product business.\n - Secure effective opportunity management and requirement management.\n - Provide robust sales support and ensure proper contract visibility and feasibility.\n - Efficiently communicate and manage marketing material, and drive continuous improvements across organizations.\n The skills you bring: \n- Innovation.\n - Negotiation.\n - Risk management.\n - Sales process.\n - Supply Chain and Supply Process.\n - Business Modeling.\n - Financial Acumen.\n - Product Management.\n - Ericsson Portfolio.",
+        "text_formatted": "Company description:<p>Ericsson AB</p>Job description:   Join our Team  <strong>About this opportunity:</strong> <p>Join the vibrant and innovative team at Ericsson as part of our Strategic Product Management. This pivotal role takes our products from strategy through to end-of-life, balancing market expectations, working capital considerations, profitability, and Ericsson's wider strategy. We welcome applications for positions such as Strategic Product Manager, Solution Manager, Release Product Manager, Partner Product Manager, Life Cycle Manager, and Service Product Manager.</p> <strong>What you will do:</strong> <p>- Develop strategies and oversee performance for our products.</p> <p>- Cultivate solid working relationships with stakeholders and manage solution capability readiness.</p> <p>- Oversee business solutions and manage their discontinuation, while ensuring the delivery models and customer challenge materials.</p> <p>- Ensure proper product lifecycle management and monitor product business.</p> <p>- Secure effective opportunity management and requirement management.</p> <p>- Provide robust sales support and ensure proper contract visibility and feasibility.</p> <p>- Efficiently communicate and manage marketing material, and drive continuous improvements across organizations.</p> <strong>The skills you bring:</strong> <p>- Innovation.</p> <p>- Negotiation.</p> <p>- Risk management.</p> <p>- Sales process.</p> <p>- Supply Chain and Supply Process.</p> <p>- Business Modeling.</p> <p>- Financial Acumen.</p> <p>- Product Management.</p> <p>- Ericsson Portfolio.</p>",
+        "company_information": null,
+        "needs": null,
+        "requirements": null,
+        "conditions": null
+      },
+      "employment_type": {
+        "concept_id": "PFZr_Syz_cUq",
+        "label": "Vanlig anst\u00e4llning",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_type": {
+        "concept_id": "oG8G_9cW_nRf",
+        "label": "Fast m\u00e5nads- vecko- eller timl\u00f6n",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_description": null,
+      "duration": {
+        "concept_id": "a7uU_j21_mkL",
+        "label": "Tills vidare",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "working_hours_type": {
+        "concept_id": "6YE1_gAC_R2G",
+        "label": "Heltid",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "scope_of_work": {
+        "min": 100,
+        "max": 100
+      },
+      "access": null,
+      "employer": {
+        "phone_number": null,
+        "email": null,
+        "url": "www.ericsson.com",
+        "organization_number": "5560566258",
+        "name": "Ericsson AB",
+        "workplace": "Ericsson AB"
+      },
+      "application_details": {
+        "information": null,
+        "reference": "793083-44600752",
+        "email": null,
+        "via_af": false,
+        "url": "https://ericsson-ab.contactrh.com/jobs/9669/44600752",
+        "other": null
+      },
+      "experience_required": true,
+      "access_to_own_car": false,
+      "driving_license_required": false,
+      "driving_license": null,
+      "occupation": {
+        "concept_id": "32bC_YdL_JtU",
+        "label": "Produktutvecklare",
+        "legacy_ams_taxonomy_id": "161"
+      },
+      "occupation_group": {
+        "concept_id": "mp2Y_vyC_RFV",
+        "label": "\u00d6vriga civilingenj\u00f6rsyrken",
+        "legacy_ams_taxonomy_id": "2149"
+      },
+      "occupation_field": {
+        "concept_id": "6Hq3_tKo_V57",
+        "label": "Yrken med teknisk inriktning",
+        "legacy_ams_taxonomy_id": "18"
+      },
+      "workplace_model": {
+        "concept_id": null,
+        "label": null
+      },
+      "workplace_address": {
+        "municipality": "Stockholm",
+        "municipality_code": "0180",
+        "municipality_concept_id": "AvNB_uwa_6n6",
+        "region": "Stockholms l\u00e4n",
+        "region_code": "01",
+        "region_concept_id": "CifL_Rzy_Mku",
+        "country": "Sverige",
+        "country_code": "199",
+        "country_concept_id": "i46j_HmG_v64",
+        "street_address": null,
+        "postcode": "16483",
+        "city": "Stockholm",
+        "coordinates": [
+          17.8268461,
+          59.4123492
+        ]
+      },
+      "workplace_addresses": [
+        {
+          "municipality": "Stockholm",
+          "municipality_code": "0180",
+          "municipality_concept_id": "AvNB_uwa_6n6",
+          "region": "Stockholms l\u00e4n",
+          "region_code": "01",
+          "region_concept_id": "CifL_Rzy_Mku",
+          "country": "Sverige",
+          "country_code": "199",
+          "country_concept_id": "i46j_HmG_v64",
+          "street_address": null,
+          "postcode": "16483",
+          "city": "Stockholm",
+          "coordinates": [
+            17.8268461,
+            59.4123492
+          ]
+        }
+      ],
+      "must_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [],
+        "education": [],
+        "education_level": []
+      },
+      "nice_to_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [],
+        "education": [],
+        "education_level": []
+      },
+      "application_contacts": [],
+      "publication_date": "2026-11-27T15:25:09",
+      "last_publication_date": "2026-12-08T23:59:59",
+      "removed": false,
+      "removed_date": null,
+      "source_type": "VIA_JOBPOSTING",
+      "timestamp": 1795789509118
+    }
+  ]
+}

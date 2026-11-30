@@ -1,0 +1,24 @@
+---
+import type { JobSummary } from '../lib/types';
+import JobCard from './JobCard.astro';
+
+interface Props {
+  jobs: JobSummary[];
+}
+
+const { jobs } = Astro.props;
+---
+
+<div class="job-list" aria-live="polite">
+  {jobs.length === 0 ? (
+    <div class="empty-state">
+      <h2>No matching jobs yet</h2>
+      <p>
+        The worker checks employers every few minutes. New student roles will
+        appear here automatically.
+      </p>
+    </div>
+  ) : (
+    jobs.map((job) => <JobCard job={job} />)
+  )}
+</div>

@@ -1,0 +1,73 @@
+---
+import type { JobSummary } from '../lib/types';
+
+interface Props {
+  job: JobSummary;
+}
+
+const { job } = Astro.props;
+
+const TYPE_LABELS: Record<JobSummary['employmentType'], string> = {
+  summer: 'Summer job',
+  internship: 'Internship',
+  part_time: 'Part-time',
+  thesis: 'Thesis',
+  trainee: 'Trainee',
+  full_time: 'Full-time',
+  other: 'Other',
+  unknown: 'Job',
+};
+
+const WORK_LABELS: Record<NonNullable<JobSummary['workMode']>, string> = {
+  onsite: 'On-site',
+  hybrid: 'Hybrid',
+  remote: 'Remote',
+};
+
+function formatDate(timestamp: number | null): string {
+  if (!timestamp) return '';
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'Europe/Stockholm',
+  }).format(new Date(timestamp));
+}
+
+const posted = formatDate(job.publishedAt ?? job.firstSeenAt);
+---
+
+<article
+  class:list={['job-card', { 'is-stale': job.status === 'stale', 'is-irrelevant': !job.isRelevant }]}
+  data-job-id={job.id}
+  data-first-seen={job.firstSeenAt}
+  data-location={job.locationKey ?? ''}
+  data-type={job.employmentType}
+  data-company={job.company}
+  data-keywords={job.keywords.join(' ')}
+  data-title={job.title}
+>
+  <div class="job-card-main">
+    <p class="job-company">
+      {job.company}
+      <span class="badge badge-new" data-new-badge hidden>New</span>
+    </p>
+    <h2 class="job-title">
+      <a href={`/jobs/${job.id}`}>{job.title}</a>
+    </h2>
+    <ul class="job-meta" aria-label="Job details">
+      {job.location && <li>{job.location}</li>}
+      <li>{TYPE_LABELS[job.employmentType]}</li>
+      {job.workMode && <li>{WORK_LABELS[job.workMode]}</li>}
+      {posted && <li>Posted {posted}</li>}
+      {job.status === 'stale' && <li class="job-stale">No longer listed</li>}
+    </ul>
+    {job.keywords.length > 0 && (
+      <ul class="tag-list" aria-label="Keywords">
+        {job.keywords.slice(0, 6).map((keyword) => <li>{keyword}</li>)}
+      </ul>
+    )}
+  </div>
+  <div class="job-card-action">
+    <a class="button button-quiet" href={`/jobs/${job.id}`}>View</a>
+  </div>
+</article>

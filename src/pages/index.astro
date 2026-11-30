@@ -1,16 +1,94 @@
 ---
+import Layout from '../components/Layout.astro';
+import JobList from '../components/JobList.astro';
+import SeenBootstrap from '../components/SeenBootstrap.astro';
+import NewJobsTemplate from '../components/NewJobsTemplate.astro';
+import { getDatabase } from '../lib/db';
+import { getJobs } from '../lib/jobs';
+
+export const prerender = false;
+
+const cursor = Astro.url.searchParams.get('cursor') ?? undefined;
+const page = getJobs(getDatabase(), { limit: 50, cursor });
+const companies = [...new Set(page.jobs.map((job) => job.company))].sort();
+const locations = [...new Set(page.jobs.map((job) => job.locationKey).filter(Boolean))] as string[];
+const nextUrl = page.nextCursor
+  ? `/?${new URLSearchParams({ cursor: page.nextCursor }).toString()}`
+  : null;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Lund CE Jobs — student tech jobs in Lund">
+  <section class="hero">
+    <p class="eyebrow">Lund · Computer Engineering</p>
+    <h1>Student tech jobs, without the noise.</h1>
+    <p class="hero-copy">
+      Summer jobs, internships, part-time roles and thesis projects from
+      employers in and around Lund. Fetched from their own career pages and
+      deduplicated.
+    </p>
+    <p class="hero-meta">
+      <strong>{page.total}</strong>
+      {page.total === 1 ? ' matching job' : ' matching jobs'} right now
+    </p>
+  </section>
+
+  <form class="filters" data-filters aria-label="Filter jobs">
+    <label class="filter-search">
+      <span>Search</span>
+      <input type="search" name="q" data-filter="q" placeholder="Rust, embedded, thesis…" />
+    </label>
+    <label>
+      <span>Type</span>
+      <select name="type" data-filter="type">
+        <option value="">All types</option>
+        <option value="summer">Summer job</option>
+        <option value="internship">Internship</option>
+        <option value="part_time">Part-time</option>
+        <option value="thesis">Thesis</option>
+        <option value="trainee">Trainee</option>
+        <option value="full_time">Full-time</option>
+        <option value="unknown">Other</option>
+      </select>
+    </label>
+    <label>
+      <span>Location</span>
+      <select name="location" data-filter="location">
+        <option value="">All locations</option>
+        {locations.map((location) => <option value={location}>{location}</option>)}
+      </select>
+    </label>
+    <label>
+      <span>Company</span>
+      <select name="company" data-filter="company">
+        <option value="">All companies</option>
+        {companies.map((company) => <option value={company}>{company}</option>)}
+      </select>
+    </label>
+    <label class="filter-check">
+      <input type="checkbox" data-filter="newOnly" />
+      <span>New only</span>
+    </label>
+    <label class="filter-check">
+      <input type="checkbox" data-filter="hideSeen" />
+      <span>Hide seen</span>
+    </label>
+    <div class="filter-actions">
+      <button type="button" class="button button-quiet" data-clear-filters>Clear</button>
+      <button type="button" class="button" data-mark-all>Mark all seen</button>
+      <span class="filter-count" data-filter-count>{page.jobs.length} shown</span>
+    </div>
+  </form>
+
+  <p class="live-status" data-live-status hidden></p>
+
+  <JobList jobs={page.jobs} />
+
+  <NewJobsTemplate />
+  <SeenBootstrap />
+
+  {nextUrl && (
+    <nav class="pagination" aria-label="Pagination">
+      <a class="button" href={nextUrl}>Older jobs</a>
+    </nav>
+  )}
+</Layout>

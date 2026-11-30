@@ -6,9 +6,10 @@ part-time roles and thesis projects, deduplicates them in SQLite, and serves a
 server-rendered feed with browser-local seen state, live updates and Web Push
 notifications.
 
-**Status: architecture and contracts are complete; implementation starts at
-M0 in [`docs/PLAN.md`](docs/PLAN.md).** The Astro app is still the minimal
-starter — there is no feed yet.
+**Status: M0–M7 implemented.** The SSR feed, SQLite/FTS database, ingest worker,
+browser-local seen state, filters, SSE, Web Push, M6 sources, Docker/compose with
+NGINX/HTTP3, CI and the Playwright browser lane are in place. Backups are
+intentionally deferred. See [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
 ## Documentation
 
@@ -16,7 +17,15 @@ starter — there is no feed yet.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — system design and decisions.
 - [`docs/SOURCES.md`](docs/SOURCES.md) — verified employers/endpoints, robots
   status, and the playbook for adding a source.
-- [`docs/PLAN.md`](docs/PLAN.md) — M0–M7 with acceptance criteria.
+- [`docs/SOURCE-MATRIX.md`](docs/SOURCE-MATRIX.md) — the full source inventory,
+  browser requirements, anti-blocking playbook and JobTech fallback.
+- [`docs/PLAN.md`](docs/PLAN.md) — milestones and acceptance criteria.
+- [`docs/OPERATIONS.md`](docs/OPERATIONS.md) — deploy, VAPID rotation, browser
+  lane, health and incident runbook.
+- [`docs/SECURITY.md`](docs/SECURITY.md) — deployment boundary, headers, CSP and
+  reverse-proxy checklist.
+- [`deploy/nginx.conf`](deploy/nginx.conf) — reference TLS/HTTP3 reverse proxy.
+- [`docker-compose.yml`](docker-compose.yml) — NGINX/web/worker/migrate stack.
 - [`src/lib/types.ts`](src/lib/types.ts) — shared domain contracts.
 - [`db/migrations/0001_init.sql`](db/migrations/0001_init.sql) — database schema.
 
@@ -24,11 +33,27 @@ starter — there is no feed yet.
 
 ```sh
 npm install
+npm run db:migrate
+npm run ingest -- axis
+npm run worker        # in a second terminal
 npm run dev
 ```
 
-The dev server runs at `http://localhost:4321`. In this environment, prefer the
-background mode:
+Docker (NGINX + web + worker + one-time migrations):
+
+```sh
+mkdir -p certs certbot-www   # fullchain.pem + privkey.pem
+cp .env.example .env
+# set SITE_URL, CONTACT_EMAIL and VAPID keys
+docker compose up -d --build
+docker compose ps
+```
+
+The dev server runs at `http://localhost:4321` and binds loopback by default.
+In production, the Docker stack puts NGINX in front and publishes no web port;
+see
+[`docs/SECURITY.md`](docs/SECURITY.md). In this environment, prefer background
+mode:
 
 ```sh
 astro dev --background
@@ -37,8 +62,8 @@ astro dev logs --follow
 astro dev stop
 ```
 
-Database migration, ingestion, tests and the worker are added in M0–M1; see
-`docs/PLAN.md`.
+`npm run ingest -- <source> --dry-run` fetches without writing. Run the worker
+and the web process against the same `DATABASE_PATH`.
 
 ## Design in one paragraph
 
@@ -46,8 +71,10 @@ Two Node processes share one SQLite file (WAL + FTS5). A worker polls each
 employer board through a small adapter, normalizes and scores postings, and
 upserts them idempotently; the Astro SSR web process reads the same DB and
 serves HTML, JSON and an SSE stream. Seen state lives in `localStorage`; closed
-tabs are reached with Web Push. No accounts, no client framework, no scraping
-of aggregators.
+tabs are reached with Web Push. A separate browser lane (`src/lib/browser.ts`,
+OpenCode Browse locally; Playwright on a server) handles permitted JS-only pages
+without bypassing logins or robots rules. No accounts, no client framework, no
+scraping of aggregators.
 
 ## License / use
 

@@ -17,25 +17,51 @@ scraping, mobile apps.
 
 ## Current state
 
-- Astro 7 minimal scaffold, no adapter, no DB, no app code.
-- Contracts are pinned: `src/lib/types.ts`, `db/migrations/0001_init.sql`,
-  `.env.example`.
+- M0–M7 are implemented: SSR web app, SQLite/FTS, ingest worker, seen state,
+  filters, SSE, Web Push, M6 sources, Docker/compose, CI and the Playwright
+  browser lane. Backups are intentionally deferred.
+- Contracts: `src/lib/types.ts`, `db/migrations/0001_init.sql`, `.env.example`,
+  and the browser lane (`src/lib/browser.ts`, `browser-playwright.ts`).
+- The dev database is `data/jobs.db`; run `npm run db:migrate` first.
+- Enabled sources: Axis, Alfa Laval, Huawei Sweden R&D, Advenica, Tetra Pak,
+  Arm, Ericsson, Exjobb, and JobTech/Platsbanken. Minc is registered but disabled
+  (empty feed); the remaining requested employers are covered by JobTech's
+  employer filter.
+- OpenCode Browse CLI is installed and verified; `browse execute` works without
+  the MCP server. Use it for discovery and the local browser lane.
 - The research and implementation order are complete:
   - `docs/ARCHITECTURE.md` — decisions, components, data flow, budgets.
   - `docs/SOURCES.md` — verified endpoints, robots status, exclusions.
+  - `docs/SOURCE-MATRIX.md` — full source inventory, browser requirements,
+    anti-blocking playbook.
   - `docs/PLAN.md` — M0–M7 with acceptance criteria.
-- **Next task: M0 in `docs/PLAN.md`.** Do not skip it; it creates the commands
-  and DB plumbing every later task depends on.
+  - `docs/OPERATIONS.md` — deploy, VAPID rotation, browser lane, incidents.
+- M7 deployment: `Dockerfile`, `docker-compose.yml` (NGINX + web + worker),
+  `.github/workflows/ci.yml`, `docs/OPERATIONS.md`. Only the NGINX container
+  publishes host ports; `web` is reached as `web:4321` on the Compose network.
 
 ## Commands
 
 Working today:
 
 ```sh
-npm run dev              # currently: astro dev
+npm run dev
 npm run build
 npm run preview
+npm run check
+npm test
+npm run db:migrate
+npm run worker
+npm run ingest -- <id>
+npm run sources:check -- <id>
+npm run push:keys
+npm run browser:check -- <url>
 ```
+
+`npm run ingest` runs one source once; `--force` refreshes details, `--dry-run`
+fetches without writing. The worker runs until SIGTERM and schedules from
+`sources.next_run_at`. Docker: `docker compose up -d --build`; the `migrate`
+service must complete before web/worker start.
 
 Use the Astro background mode in this environment:
 
@@ -46,17 +72,21 @@ astro dev logs --follow
 astro dev stop
 ```
 
-Added across M0–M5 (do not assume they exist yet):
+## Browser discovery (local, not production)
 
-| Command | Added in |
-| --- | --- |
-| `npm run check` | M0 |
-| `npm test` | M0 |
-| `npm run db:migrate` | M0 |
-| `npm run worker` | M1 |
-| `npm run ingest -- <id>` | M1 |
-| `npm run sources:check -- <id>` | M1 |
-| `npm run push:keys` | M5 |
+The OpenCode Browse CLI is installed and drives the real Chromium:
+
+```sh
+browse status
+browse execute 'return await page.goto("https://example.com");' --timeoutMs=90000
+```
+
+`src/lib/browser.ts` wraps this as `createBrowseFetcher()` for local use:
+`get()` returns rendered HTML for small/medium pages; `extract()` runs a focused
+in-page script and returns compact data (links, JSON-LD, row data) for large
+pages where `get()` would exceed the browse value limit. Use it only on
+public/authorized pages; never to bypass a login, captcha or robots disallow.
+Server deployments use the Playwright backend in `browser-playwright.ts`.
 
 ## Architecture at a glance
 
@@ -84,7 +114,8 @@ db/migrations/          numbered SQL, append-only
 docs/                   architecture, sources, plan, operations
 public/sw.js            service worker (push + notificationclick)
 scripts/                migrate, ingest CLI, live source check, push keys
-src/lib/                db, config, jobs queries, normalize, relevance, ingest
+src/lib/                db, config, jobs queries, normalize, relevance, ingest,
+                        browser (local browse lane)
 src/lib/sources/        registry + http client + one file per adapter
 src/pages/              index.astro, jobs/[id].astro, api/*
 src/components/         JobCard, JobList, Layout, SeenBootstrap
@@ -112,22 +143,37 @@ worker/                 scheduler + run loop
    a block.
 7. **Two-phase detail fetching.** List each run; details only for new ids plus
    a small rolling refresh. Never fetch hundreds of details per cycle.
-8. **Politeness.** Default 300 s interval (600 s for large boards), jitter,
-   timeout 20 s, two retries, backoff, identifiable User-Agent with contact.
-9. **Bootstrap is silent.** A source's first successful run must not push
-   historical jobs (`notified_at` set).
-10. **Seen state stays local.** No accounts, no server-side per-user tracking.
-11. **Keep first paint server-rendered.** Client JS < 15 KB gzip and only
+8. **Access ladder.** API → RSS/sitemap → JSON-LD → SSR HTML → browser
+   discovery → permission/drop. The browser is never the first choice. The
+   OpenCode Browse CLI (`browse execute`) and `src/lib/browser.ts` are for
+   public/authorized pages; a browser must never bypass a login, captcha, robots
+   disallow or ban. No rotating proxies or stealth plugins.
+9. **Primary vs secondary.** Employer-owned boards are primary; JobTech is a
+   secondary coverage net. Skip a secondary row when a primary row with the same
+   fingerprint exists, and exclude directly covered employers from JobTech.
+10. **Politeness.** Default 300 s interval (600 s for large boards), jitter,
+    timeout 20 s, two retries, backoff, identifiable User-Agent with contact.
+11. **Bootstrap is silent.** A source's first successful run must not push
+    historical jobs (`notified_at` set).
+12. **Seen state stays local.** No accounts, no server-side per-user tracking.
+13. **Keep first paint server-rendered.** Client JS < 15 KB gzip and only
     enhances; the feed must work without it.
-12. **Migrations are append-only.** Never edit a migration that has run; add a
+14. **Migrations are append-only.** Never edit a migration that has run; add a
     new numbered file.
+15. **Never expose the Node port.** Bind `HOST=127.0.0.1` for bare Node. In
+    Docker, bind `0.0.0.0` inside the container and publish no `web` port; the
+    `nginx` service publishes 80/443 and proxies to `web:4321`. Keep
+    `/api/health` off the public proxy. The request `Host` must match `SITE_URL`
+    or `TRUSTED_HOSTS` (add a loopback host there for direct local checks). See
+    `docs/SECURITY.md`.
 
 ## Adding a source (short version)
 
 1. Follow `docs/SOURCES.md` §4: check robots, find a permitted endpoint, verify
    it live, identify a stable external id and description source.
 2. Add one adapter file or reuse a contract (`workday`, `eightfold`, `varbi`,
-   `html`, `rss`, `jsonld`). Adapters return a `FetchResult`
+   `html`, `rss`, `jsonld`). Set `tier: 'primary'` or `'secondary'` and
+   `fetchMode: 'http'` or `'browser'`. Adapters return a `FetchResult`
    (`{ jobs, presentExternalIds }`) and never touch the DB.
 3. Save a trimmed fixture under `tests/fixtures/<source>/` and write an offline
    test.
@@ -170,7 +216,11 @@ evidence; paste the exact command and result.
 
 - `docs/ARCHITECTURE.md` — why the system looks like this.
 - `docs/SOURCES.md` — what we crawl, what we must not crawl, how to add one.
+- `docs/SOURCE-MATRIX.md` — every verified source, browser/blocking status,
+  access ladder, JobTech fallback and dedupe policy.
 - `docs/PLAN.md` — M0–M7, file-level tasks, acceptance criteria, test matrix.
+- `docs/SECURITY.md` — public/private network boundary and deployment controls.
+- `deploy/nginx.conf` — reference TLS/HTTP3 proxy; never expose the Node port.
 - Astro: https://docs.astro.build
   - Routing/pages: https://docs.astro.build/en/guides/routing/
   - Endpoints: https://docs.astro.build/en/guides/endpoints/

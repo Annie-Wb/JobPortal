@@ -1,0 +1,143 @@
+{
+  "id": "31746229",
+  "external_id": null,
+  "original_id": null,
+  "label": [],
+  "webpage_url": "https://arbetsformedlingen.se/platsbanken/annonser/31746229",
+  "logo_url": "https://arbetsformedlingen.se/rest/employer-logo-api/api/v1/organisation/5560566258/logotyper/logo.png",
+  "headline": "Baseband System Developer",
+  "application_deadline": "2026-11-29T23:59:59",
+  "number_of_vacancies": 1,
+  "description": {
+    "text": "Company description:\nEricsson AB\nJob description:   Join our Team   About this opportunity:\n Join Ericsson\u2019s Business Network Engineering Unit as a Baseband System Developer. You\u2019ll work with a group focused on driving systemization and innovation for next-generation Radio Access Network products, emphasizing baseband algorithms and the development of cutting-edge wireless technologies, including signal processing and multi-antenna systems. \u00a0Our culture values inclusivity, collaboration, and innovation, with empathy and diversity as cornerstones. Team members are encouraged to express ideas and contribute to co-creation in a speak-up environment. You will collaborate globally with engineering, product, and standards teams and have opportunities to influence technical direction and industry standards. Success in this role will be demonstrated by delivering clear technical direction, driving measurable improvements in network performance and efficiency, and contributing to product KPIs and industry standards.\u00a0\n \u00a0\n What you will do:\n \u2022 \u00a0 \u00a0Lead systemization for next-generation Radio Access Network products: define system requirements, drive feature development, and align technical roadmaps.\u00a0\u2022 \u00a0 \u00a0Design, optimize, and validate physical layer (L1) and radio resource management (RRM) algorithms, focusing on digital signal processing, MIMO, and beamforming strategies.\u00a0\u2022 \u00a0 \u00a0Conduct advanced link-level and network-level system studies to evaluate and improve wireless network performance and efficiency for 5G/6G.\u00a0\u2022 \u00a0 \u00a0Develop and refine software simulations and tools (link- and network-level) to assess designs and guide product decisions.\u00a0\u2022 \u00a0 \u00a0Collaborate with cross-functional and global teams to ensure seamless system integration, strategic alignment, and delivery of high-impact features.\u00a0\u2022 \u00a0 \u00a0Contribute to defining and influencing 5G/6G standards, represent technical direction in cross-team forums, and mentor/guide teammates to grow capabilities.\u00a0\u2022 \u00a0 \u00a0Deliver systemization ",
+    "text_formatted": "Company description:<p>Ericsson AB</p>Job description:   Join our Team   <p><strong>About this opportunity:</strong></p> <p>Join Ericsson\u2019s Business Network Engineering Unit as a Baseband System Developer. You\u2019ll work with a group focused on driving systemization and innovation for next-generation Radio Access Network products, emphasizing baseband algorithms and the development of cutting-edge wireless technologies, including signal processing and multi-antenna systems. \u00a0Our culture values inclusivity, collaboration, and innovation, with empathy and diversity as cornerstones. Team members are encouraged to express ideas and contribute to co-creation in a speak-up environment. You will collaborate globally with engineering, product, and standards teams and have opportunities to influence technical direction and industry standards. Success in this role will be demonstrated by delivering clear technical direction, driving measurable improvements in network performance and efficiency, and contributing to product KPIs and industry standards.\u00a0</p> <p>\u00a0</p> <p><strong>What you will do:</strong></p> <p>\u2022 \u00a0 \u00a0Lead systemization for next-generation Radio Access Network products: define system requirements, drive feature development, and align technical roadmaps.\u00a0\u2022 \u00a0 \u00a0Design, optimize, and validate physical layer (L1) and radio resource management (RRM) algorithms, focusing on digital signal processing, MIMO, and beamforming strategies.\u00a0\u2022 \u00a0 \u00a0Conduct advanced link-level and network-level system studies to evaluate and improve wireless network performance and efficiency for 5G/6G.\u00a0\u2022 \u00a0 \u00a0Develop and refine software simulations and tools (link- and network-level) to assess designs and guide product decisions.\u00a0\u2022 \u00a0 \u00a0Collaborate with cross-functional and global teams to ensure seamless system integration, strategic alignment, and delivery of high-impact features.\u00a0\u2022 \u00a0 \u00a0Contribute to defining and influencing 5G/6G standards, represent technical direction in cross-team forums, and mentor/guide teammates to grow capabilities.\u00a0\u2022 \u00a0 \u00a0Deliver systemization artifacts such as requirements and architectures that accelerate product delivery and support successful feature integration.\u00a0</p> <p>\u00a0</p> <p><strong>The skills you bring:</strong></p> <p>\u2022 \u00a0 \u00a06-8+ years of experience in wireless systems engineering, focusing on 5G/6G and RAN systemization with demonstrated technical direction and strategic alignment experience.\u00a0\u2022 \u00a0 \u00a0Deep expertise in communications theory, digital signal processing, MIMO, and beamforming techniques.\u00a0\u2022 \u00a0 \u00a0Strong experience with simulation environments and tools for link- and network-level evaluation.\u00a0\u2022 \u00a0 \u00a0Proven analytical, problem-solving, and innovation-driven mindset with a track record of delivering system-level improvements that positively impact product KPIs.\u00a0\u2022 \u00a0 \u00a0Demonstrated leadership, mentorship, and ability to work effectively across cross-functional and geographically distributed teams.\u00a0\u2022 \u00a0 \u00a0Education: Master\u00b4s degree in Computer Science, Electrical Engineering, Telecommunications, or a closely related discipline.\u00a0</p> <p>Nice-to-Have Skills:\u00a0\u2022 \u00a0 \u00a0Agile/Lean product development practices.\u00a0\u2022 \u00a0 \u00a0Strong interpersonal skills and proven cross-team collaboration capabilities.\u00a0</p> <p>\u00a0</p>",
+    "company_information": null,
+    "needs": null,
+    "requirements": null,
+    "conditions": null
+  },
+  "employment_type": {
+    "concept_id": "PFZr_Syz_cUq",
+    "label": "Vanlig anst\u00e4llning",
+    "legacy_ams_taxonomy_id": "1"
+  },
+  "salary_type": {
+    "concept_id": "oG8G_9cW_nRf",
+    "label": "Fast m\u00e5nads- vecko- eller timl\u00f6n",
+    "legacy_ams_taxonomy_id": "1"
+  },
+  "salary_description": null,
+  "duration": {
+    "concept_id": "a7uU_j21_mkL",
+    "label": "Tills vidare",
+    "legacy_ams_taxonomy_id": "1"
+  },
+  "working_hours_type": {
+    "concept_id": "6YE1_gAC_R2G",
+    "label": "Heltid",
+    "legacy_ams_taxonomy_id": "1"
+  },
+  "scope_of_work": {
+    "min": 100,
+    "max": 100
+  },
+  "access": null,
+  "employer": {
+    "phone_number": null,
+    "email": null,
+    "url": "www.ericsson.com",
+    "organization_number": "5560566258",
+    "name": "Ericsson AB",
+    "workplace": "Ericsson AB"
+  },
+  "application_details": {
+    "information": null,
+    "reference": "792845-44580162",
+    "email": null,
+    "via_af": false,
+    "url": "https://ericsson-ab.contactrh.com/jobs/9669/44580162",
+    "other": null
+  },
+  "experience_required": true,
+  "access_to_own_car": false,
+  "driving_license_required": false,
+  "driving_license": null,
+  "occupation": {
+    "concept_id": "fg7B_yov_smw",
+    "label": "Systemutvecklare/Programmerare",
+    "legacy_ams_taxonomy_id": "2419"
+  },
+  "occupation_group": {
+    "concept_id": "DJh5_yyF_hEM",
+    "label": "Mjukvaru- och systemutvecklare m.fl.",
+    "legacy_ams_taxonomy_id": "2512"
+  },
+  "occupation_field": {
+    "concept_id": "apaJ_2ja_LuF",
+    "label": "Data/IT",
+    "legacy_ams_taxonomy_id": "3"
+  },
+  "workplace_model": {
+    "concept_id": null,
+    "label": null
+  },
+  "workplace_address": {
+    "municipality": "Lund",
+    "municipality_code": "1281",
+    "municipality_concept_id": "muSY_tsR_vDZ",
+    "region": "Sk\u00e5ne l\u00e4n",
+    "region_code": "12",
+    "region_concept_id": "CaRE_1nn_cSU",
+    "country": "Sverige",
+    "country_code": "199",
+    "country_concept_id": "i46j_HmG_v64",
+    "street_address": null,
+    "postcode": "22362",
+    "city": "Lund",
+    "coordinates": [
+      13.208947065223745,
+      55.71249389265356
+    ]
+  },
+  "workplace_addresses": [
+    {
+      "municipality": "Lund",
+      "municipality_code": "1281",
+      "municipality_concept_id": "muSY_tsR_vDZ",
+      "region": "Sk\u00e5ne l\u00e4n",
+      "region_code": "12",
+      "region_concept_id": "CaRE_1nn_cSU",
+      "country": "Sverige",
+      "country_code": "199",
+      "country_concept_id": "i46j_HmG_v64",
+      "street_address": null,
+      "postcode": "22362",
+      "city": "Lund",
+      "coordinates": [
+        13.208947065223745,
+        55.71249389265356
+      ]
+    }
+  ],
+  "must_have": {
+    "skills": [],
+    "languages": [],
+    "work_experiences": [],
+    "education": [],
+    "education_level": []
+  },
+  "nice_to_have": {
+    "skills": [],
+    "languages": [],
+    "work_experiences": [],
+    "education": [],
+    "education_level": []
+  },
+  "application_contacts": [],
+  "publication_date": "2026-11-18T10:25:13",
+  "last_publication_date": "2026-11-29T23:59:59",
+  "removed": false,
+  "removed_date": null,
+  "source_type": "VIA_JOBPOSTING",
+  "timestamp": 1794993913041
+}

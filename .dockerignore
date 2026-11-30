@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+node_modules
+dist
+data
+certs
+certbot-www
+coverage
+*.log
+docs
+tests
+README.md
+AGENTS.md

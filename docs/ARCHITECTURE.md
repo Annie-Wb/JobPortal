@@ -53,6 +53,8 @@ concurrently, which is exactly this workload.
 | Database | SQLite via `node:sqlite`, WAL + FTS5 | Microsecond reads, zero ops, one file to back up; FTS5 gives instant search | Postgres (network hop + service to operate for <100k rows) |
 | Queue | None; `sources.next_run_at` is the queue | One worker, idempotent ingestion; a crash only delays the next poll | Redis/BullMQ (another service for no current benefit) |
 | Contracts scraping | ATS JSON APIs first, JSON-LD second, HTML last | APIs are stable and cheap; a headless browser is 100× the cost and brittle | Playwright for every site |
+| Blocked sites | API → sitemap/RSS → JSON-LD → SSR HTML → browser discovery → permission/drop | Most 403/401 pages reveal a permitted feed; the browser is a discovery/last-resort tool, not an evasion layer | Rotating proxies/stealth browsers |
+| Aggregators | JobTech as a secondary tier, never the primary feed | Official CC0 API, broad coverage, and a safety net when an employer board breaks | Scraping LinkedIn/Indeed |
 | Live updates | SSE | One-way, auto-reconnect, no extra protocol; server→client only is all we need | WebSockets (bidirectional not needed) |
 | Background notifications | Web Push + VAPID + service worker | Works with the tab closed; standard, no vendor account | Polling while closed (impossible), email (needs accounts) |
 | Seen state | localStorage | The requirement is per-browser; no auth, no GDPR surface | Server-side user table |
@@ -242,7 +244,48 @@ matches on title/description for `c`, `c++`, `c#`, `python`, `java`, `rust`,
 Swedish equivalents. Store lowercase, deduplicated, max 20 tags. They feed
 search, filters and relevance; they are not a substitute for the description.
 
-### 5.6 Failure isolation and politeness
+### 5.6 Access modes, blocking and the browser lane
+
+Every source is classified before implementation:
+
+| Mode | Use |
+| --- | --- |
+| `api` / `rss` | Official JSON/XML, preferred |
+| `jsonld` | `JobPosting` on public detail pages |
+| `html` | Server-rendered listing/detail pages |
+| `browser-discovery` | Render once to reveal an ATS/API, then poll HTTP |
+| `browser-poll` | Render every poll; last resort |
+| prohibited | Robots/ToS/login forbid automation |
+
+Try the ladder in that order. Most "blocked" sites are solved one step earlier
+than a browser: Sony's 403 page revealed a Workday board; Ericsson/Qlik's 401
+API gave way to a sitemap + JSON-LD; Arm's `/search-jobs/` is disallowed but its
+sitemap/location pages are allowed.
+
+- **Primary vs secondary.** `SourceConfig.tier = 'primary'` for employer-owned
+  boards; `'secondary'` for JobTech/aggregators. A secondary row is skipped when
+  a primary row with the same fingerprint exists. Secondary queries exclude
+  employers already covered directly.
+- **Browser lane.** `SourceConfig.fetchMode = 'browser'` routes a source through
+  a separate `BrowserFetcher`, never the normal fetch client. Local/personal
+  deployments can use the OpenCode Browse CLI (`src/lib/browser.ts`,
+  `createBrowseFetcher()`); unattended deployments use a Playwright/Chromium
+  backend behind the same contract. Use `get()` for rendered HTML on small
+  pages and `extract()` for compact in-page data (links, JSON-LD, rows) on
+  large pages — the browse CLI caps a single result value. One tab at a time,
+  30–60 min minimum interval, 45 s timeout, persistent profile, no
+  stealth/proxy tricks.
+- **No evasion.** A browser must not be used to bypass a login, captcha, robots
+  disallow or ban. If a public page still blocks after rendering, request
+  permission, use JobTech's official API, or drop the source.
+- **JobTech is the fallback.** It is an official CC0 API and covers Region Skåne,
+  Arm, Tetra Pak, LU/MAX IV, Axis, Ericsson and the staffing agencies. When a
+  direct source is degraded, the feed can stay populated from the secondary tier
+  without a browser.
+- **Never expire on a block.** A 403/429/Cloudflare page or a zero-parse run is
+  an adapter failure; keep the last good rows and back off.
+
+### 5.7 Failure isolation and politeness
 
 - Per-request timeout (20 s) and a per-source budget (60 s); each request has
   two retries with exponential backoff, and `ETag` / `If-Modified-Since` make
@@ -276,7 +319,7 @@ Positive signals (weight in parentheses, tuned in one config module):
   signalbehandling, maskininlärning, cybersäkerhet) count the same.
 - Location: Lund (+10), Malmö (+6), Helsingborg/Eslöv/Landskrona (+3),
   Copenhagen/Øresund (+2), remote within Sweden (+2).
-- Negative: senior/principal/lead/manager/director in the title (−15);
+- Negative: senior/principal/lead/manager/director in the title (−30);
   non-technical role family (sales, marketing, HR, finance, admin, art, audio)
   even for a student role (−25).
 
@@ -356,8 +399,11 @@ profile shows SQLite itself is the bottleneck (it won't be at this scale).
 
 ## 11. Operations
 
-- **Deploy:** Docker Compose with `web` and `worker` services sharing a
-  `/data` volume, Caddy in front for TLS and gzip. The web server is
+- **Deploy:** Docker Compose with `nginx`, `web`, `worker` and a one-shot
+  `migrate` service sharing a `/data` volume. NGINX runs as a Compose service and is the only published
+  listener (TLS 1.3/HTTP3, compression, rate limiting); it reaches the web
+  service as `web:4321` over the private network. The reference proxy is
+  [`deploy/nginx.conf`](../deploy/nginx.conf). The web server is
   `node dist/server/entry.mjs`; the worker is
   `node --import tsx worker/index.ts` with `tsx` installed in the image and
   environment variables supplied by Compose (not `--env-file`).
@@ -365,8 +411,14 @@ profile shows SQLite itself is the bottleneck (it won't be at this scale).
   `scripts/migrate.ts` under `BEGIN IMMEDIATE`, tracked with
   `PRAGMA user_version`. Run once on deploy (init service) or automatically at
   process start; both processes re-check under the write lock.
-- **Backups:** nightly `VACUUM INTO` (or `.backup`) with 7 daily + 4 weekly
-  copies off the volume; restore is tested, not assumed.
+- **Browser lane (optional):** local/personal deployments use the OpenCode
+  Browse CLI and the user's signed-in Chromium (`src/lib/browser.ts`); a server
+  deployment uses a small Playwright/Chromium worker with a dedicated profile.
+  It is a separate queue with concurrency 1, a 45 s timeout and a 30–60 min
+  minimum interval per source. It never runs in the web process.
+- **Backups:** deferred for this pass. The intended design is nightly
+  `VACUUM INTO` (or `.backup`) with 7 daily + 4 weekly copies off the volume;
+  restore must be tested, not assumed.
 - **Health:** `/api/health` checks `SELECT 1`, the newest `ingest_runs`, and
   sources with `consecutive_failures >= 3`. `PRAGMA quick_check` runs at startup
   and in the nightly job, not on every request.
@@ -385,25 +437,33 @@ profile shows SQLite itself is the bottleneck (it won't be at this scale).
   and never forwards auth headers across hosts.
 - All SQL is parameterized. JSON bodies are size-limited and schema-checked.
   Push subscribe/unsubscribe require `Content-Type: application/json` and a
-  same-origin `Origin`/`Host` check; the final rate limiter lives in Caddy (or
-  uses the trusted `X-Forwarded-For` when behind it).
+  same-origin `Origin` check; every request also passes a `Host` allowlist
+  (`SITE_URL` + `TRUSTED_HOSTS`). The final rate limiter lives in NGINX and
+  uses the trusted `X-Forwarded-For` when behind it.
 - Push endpoints are the only personal data stored; provide unsubscribe,
   delete on 410, and keep them out of logs. Validate that an endpoint is HTTPS
   and belongs to a known push-service host suffix (Google FCM, Mozilla, Apple,
   Microsoft WNS, …); otherwise the worker could be used as an SSRF proxy.
+- The browser lane drives a real browser profile with cookies and possibly
+  logins. Keep the profile `0700`, never commit it, never expose it over HTTP,
+  and do not use a personal profile for unattended polling. Browser automation
+  must not bypass a login, captcha, robots disallow or ban.
 - Respect robots.txt/ToS, keep request rates low, identify the crawler, link to
   the original posting, and provide a takedown/removal contact. Public job ads
   are the source; when an employer objects, remove that source.
-- CSP is enabled in Astro with hashes for the inline seen-state bootstrap.
+- CSP is enabled in Astro with hashes for inline scripts/styles; the app adds
+  `frame-ancestors 'none'` and security headers. `/api/health` is denied to
+  external clients by the reference proxy; see `docs/SECURITY.md`.
 
 ## 13. Known risks
 
 | Risk | Mitigation |
 | --- | --- |
 | ATS endpoint changes or blocks us | Fixture tests, per-source health, JSON-LD fallback, quick adapter swap |
-| Vendors rate-limit or ban polling | Conditional GETs, 5–10 min intervals, jitter, backoff, contact UA |
+| Vendors rate-limit or ban polling | Conditional GETs, 5–10 min intervals, jitter, backoff, contact UA; JobTech secondary fallback |
+| Edge blocks (Cloudflare/Akamai) or JS-only pages | Discover an API with the browser once; browser lane only for permitted public pages; otherwise permission/drop |
 | `node:sqlite` is stability 1.2 (release candidate); Node 26.11 renamed `DatabaseSync` → `Database` | Pin the Node major in Docker; import `DatabaseSync` (available on Node 22.13–26; `Database` only exists on 26.11+); fallback is a thin `better-sqlite3` swap behind `db.ts` |
 | False negatives in relevance | Store everything, show score/reasons, "show all" toggle |
 | Notification spam | Opt-in, per-job dedupe tag, digest when >3 new in a run |
-| Single-node failure | Nightly backups, health endpoint, documented restore |
+| Single-node failure | Health endpoint, documented restore (backups deferred) |
 | Legal complaint | Attribution, link-out, takedown path, conservative crawling |

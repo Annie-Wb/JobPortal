@@ -1,0 +1,96 @@
+# Production deployment: NGINX + web + worker + one SQLite volume.
+# NGINX is the only service published on the host. The web service has no host
+# port; NGINX reaches it by Compose DNS name `web:4321`.
+#
+#   mkdir -p certs certbot-www && cp fullchain.pem privkey.pem certs/
+#   cp .env.example .env   # set SITE_URL, VAPID keys, CONTACT_EMAIL, UA
+#   docker compose up -d --build
+#
+# Inside a container the web process binds 0.0.0.0, but it is only reachable on
+# the private Compose network. NGINX owns host ports 80/443 (TCP) and 443 (UDP).
+
+x-app-environment: &app-environment
+  NODE_ENV: production
+  DATABASE_PATH: /data/jobs.db
+  HOST: 0.0.0.0
+  PORT: "4321"
+  SITE_URL: ${SITE_URL:-http://localhost:4321}
+  TRUSTED_HOSTS: ${TRUSTED_HOSTS:-}
+  CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+  VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+  VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+  VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:you@example.com}
+  INGEST_CONCURRENCY: ${INGEST_CONCURRENCY:-6}
+  INGEST_USER_AGENT: ${INGEST_USER_AGENT:-JobPortal/0.1 (+https://example.com/about; contact@example.com)}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+
+services:
+  migrate:
+    build: .
+    command: ["node", "--import", "tsx", "scripts/migrate.ts"]
+    environment: *app-environment
+    volumes:
+      - jobportal-data:/data
+    init: true
+    restart: "no"
+
+  web:
+    build: .
+    command: ["node", "dist/server/entry.mjs"]
+    environment:
+      <<: *app-environment
+      # Reachable only inside the Compose network; NGINX publishes the host.
+      HOST: 0.0.0.0
+    volumes:
+      - jobportal-data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "node", "--import", "tsx", "scripts/healthcheck.ts"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+      - "443:443/tcp"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro,Z
+      - ./certs:/etc/nginx/certs:ro,Z
+      - ./certbot-www:/var/www/certbot:ro,Z
+    depends_on:
+      web:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 10s
+
+  worker:
+    build: .
+    command: ["node", "--import", "tsx", "worker/index.ts"]
+    environment:
+      <<: *app-environment
+      HOST: 0.0.0.0
+      BROWSER_BACKEND: playwright
+      BROWSER_PROFILE_DIR: /data/browser-profile
+      PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: ${PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH:-/usr/bin/chromium}
+      BROWSER_TIMEOUT_MS: ${BROWSER_TIMEOUT_MS:-45000}
+    volumes:
+      - jobportal-data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+volumes:
+  jobportal-data:

@@ -19,6 +19,10 @@ pnpm-debug.log*
 
 # local database and backups
 data/
+# deployment certificates (copy fullchain.pem and privkey.pem here)
+certs/
+# Certbot HTTP-01 webroot
+certbot-www/
 *.db
 *.db-shm
 *.db-wal

@@ -5,8 +5,12 @@ verification; do not start the next one on a red build. The architecture is in
 `docs/ARCHITECTURE.md`, sources and permissions in `docs/SOURCES.md`, and the
 short operating rules in `AGENTS.md`.
 
-Commands referenced below are created milestone by milestone; today only
-`npm run dev`, `npm run build`, `npm run preview` and `npm run astro` exist.
+**Status: M0–M7 complete; backups deferred.** Enabled sources: Axis, Alfa Laval,
+Huawei Sweden R&D, Advenica, Tetra Pak, Arm, Ericsson, Exjobb and JobTech. The
+M6 list below records which entries are direct adapters and which are covered by
+the secondary JobTech net.
+
+Commands referenced below are created milestone by milestone.
 
 ## Ground rules
 
@@ -181,7 +185,8 @@ Files:
   cleanup on cancel; `X-Accel-Buffering: no`.
 - `src/scripts/live.ts` — `EventSource`, prepend from the template, toast/badge;
   reconnect is native; ignore duplicate ids.
-- Caddy config note: disable response buffering for `/api/events`.
+- NGINX config note: disable response buffering for `/api/events` (see
+  `deploy/nginx.conf`).
 
 Acceptance:
 
@@ -227,29 +232,47 @@ Acceptance:
 - No notification on bootstrap/backfill runs.
 - iOS note: Web Push requires an installed PWA (16.4+); the UI states this.
 
-## M6 — Source expansion + relevance tuning (≈ 2 days)
+## M6 — Source expansion + relevance tuning (≈ 2–3 days)
 
-Goal: the seven launch sources from `docs/SOURCES.md` are live and clean.
+Goal: the tier-1 portfolio from `docs/SOURCE-MATRIX.md` is live and clean.
 
-Adapters, in order:
+Adapters, in priority order (the original launch set — Ericsson, Qlik, Massive,
+Lund University, Lunds kommun — is still part of this milestone; contracts are
+in `docs/SOURCES.md`):
 
-1. `eightfold` — Ericsson (7 Lund URLs) and Qlik (1). Sitemap `lastmod` +
-   detail JSON-LD.
-2. `varbi` — Lund University and Lunds kommun; list + detail; external id
-   `jobID`.
-3. `html` — Massive (selectors in `meta`); no SmartRecruiters API.
-4. `rss` — implement and fixture-test; keep E.ON disabled until a permitted,
-   non-empty feed exists.
-5. Workday — enable Alfa Laval (Lund facet).
+1. `jsonld`/sitemap — **Arm** (`careers.arm.com` location page, 15 Lund roles;
+   only `/search-jobs/` and iCIMS are disallowed).
+2. `jobtech` — **JobTech Search** as a **secondary** source. Municipality IDs
+   Lund/Malmö, Data/IT + technical occupation fields, part-time filter, `limit=100`,
+   `resdet=full` (address + description), no `/ad/` fan-out; filter technical
+   occupation fields and exact employer names locally; exclude direct employers.
+3. `jsonld` — **Exjobb.com** (`/ort/lund`, `/ort/malmo`; 41/3 theses; sitemap +
+   `JobPosting` JSON-LD).
+4. `rss` — **Huawei Sweden R&D** (`https://huaweisweden.teamtailor.com/jobs.rss`;
+   8 Lund, 6 master's theses; Teamtailor `tt:city`).
+5. **Academic Work** — covered by JobTech's employer filter (its own `/api/` is
+   robots-disallowed; do not add an HTML scraper).
+6. **StudentConsulting** — covered by JobTech's employer filter.
+7. `rss` — **Advenica** (`https://advenica.teamtailor.com/jobs.rss`; 7 Malmö
+   Rust/FPGA/embedded; keep student relevance).
+8. `rss` — **Tetra Pak** (`/sitemap.xml`, 13 Lund; no dates).
+9. **Region Skåne and public sector via JobTech** — no browser lane; the direct
+   sitemap is Akamai-403 to curl.
+10. Workday — enable **Alfa Laval** (Lund facet).
+11. Optional public sector: **Malmö stad** and **Malmö University** ReachMee
+   (111/13 rows; low current CS yield).
+12. Keep **Sony / King / Sharkmob / ESS / Minc** disabled until a live student
+    role appears; document the reason in the registry.
 
 Acceptance:
 
 ```sh
-npm run sources:check -- ericsson
-npm run sources:check -- qlik
-npm run sources:check -- lu
-npm run sources:check -- lundskommun
-npm run sources:check -- massive
+npm run sources:check -- arm
+npm run sources:check -- jobtech
+npm run sources:check -- exjobb
+npm run sources:check -- huawei
+npm run sources:check -- advenica
+npm run sources:check -- tetrapak
 npm run sources:check -- alfalaval
 # then ingest each twice: second run must report inserted 0, updated 0
 ```
@@ -258,37 +281,51 @@ npm run sources:check -- alfalaval
 - No source produces duplicate rows across two runs.
 - A dry-run of the relevance classifier is eyeballed against the live list:
   software/embedded/data/thesis roles kept; sales/HR/senior roles filtered.
+- A secondary JobTech row is skipped when a primary row with the same fingerprint
+  exists; direct employers are excluded from JobTech queries.
+- Primary sources still work if JobTech is down, and vice versa.
 - `/api/health` shows all sources fresh; no source above 2 consecutive
   failures.
-- Update `docs/SOURCES.md` with any endpoint drift.
+- Update `docs/SOURCE-MATRIX.md` and `docs/SOURCES.md` with any endpoint drift.
 
-## M7 — Hardening and deploy (≈ 1 day)
+## M7 — Hardening and deploy (implemented; backups deferred)
 
-Goal: one-command deploy, backups, and failure visibility.
+Goal: one-command deploy and failure visibility. Backups are deferred.
 
 Files:
 
-- `Dockerfile` (multi-stage) + `docker-compose.yml` (`web`, `worker`, shared
-  `/data` volume) + `Caddyfile`.
-- `.github/workflows/ci.yml` — `npm ci`, `npm run check`, `npm test`,
+- [x] `Dockerfile` (multi-stage) + `docker-compose.yml` (`migrate`, `web`,
+  `worker`, `nginx`, shared `/data` volume); the NGINX container is the only
+  published listener and proxies to `web:4321`.
+- Security boundary landed early: Host allowlist, CSP, security headers, Origin
+  checks, no web host port, and a non-public health route (`docs/SECURITY.md`).
+- [x] `.github/workflows/ci.yml` — `npm ci`, `npm run check`, `npm test`,
   `npm run build`.
-- `scripts/backup.ts` — `VACUUM INTO` with timestamped retention.
-- structured logger (`src/lib/log.ts`) — JSON lines, no push endpoints.
-- `docs/OPERATIONS.md` — deploy, restore, rotate VAPID, add a source, incident
-  checklist.
-- Required: `src/pages/about.astro` — attribution, privacy, takedown contact
-  (the crawler User-Agent links here).
+- [x] `src/lib/browser.ts` keeps the local `browse` backend; `browser-playwright.ts`
+  adds the Playwright/Chromium backend behind the same `BrowserFetcher` contract
+  for the worker. One page at a time, 45 s timeout.
+- `scripts/backup.ts` — deferred at the user's request; not implemented in this
+  pass.
+- [x] structured logger plus `src/lib/source-error.ts`; `/api/health` reports
+  block type and zero-parse failures.
+- [x] `docs/OPERATIONS.md` — deploy, rotate VAPID, add a source, browser lane
+  setup (`browse` vs Playwright), incident checklist.
+- [x] `src/pages/about.astro` — attribution, privacy and configured takedown
+  contact.
 
 Acceptance:
 
-- Fresh clone → `docker compose up -d --build` → migrations applied, web healthy,
-  worker polling.
+- Fresh clone + certificate in `certs/` → `docker compose up -d --build` →
+  migrations applied, web healthy, worker polling, NGINX serving HTTP/2 and
+  HTTP/3.
 - CI is green on a fresh clone (same commands as local).
 - Kill the worker mid-run → restart resumes; no duplicate jobs.
-- Restore a backup into a clean volume and verify row counts + health.
-- Nightly backup file exists; pruning keeps 7 daily + 4 weekly.
 - `/api/health` turns 503 when a source has ≥3 consecutive failures or the DB
-  is unreadable.
+  is unreadable; it reports block type (403/429/Cloudflare) and zero-parse runs.
+- `npm run browser:check -- https://example.com` succeeds through the selected
+  backend; the Playwright backend was also exercised inside the Docker image.
+  No login/captcha bypass is attempted; browser sources can be disabled without
+  affecting HTTP sources.
 - CSP enabled; no inline script without a hash/nonce.
 
 ## Test matrix
@@ -297,7 +334,9 @@ Acceptance:
 | --- | --- | --- | --- |
 | Unit | URL canonicalization, hashing, date parsing, HTML→text, relevance | `tests/unit/*.test.ts` | yes |
 | Adapter | Fixture → `FetchResult`; pagination; detail delta; 304 | `tests/adapters/*.test.ts` | yes |
-| Integration | Upsert idempotency, change detection, expiry/revival, bootstrap, rollback, push cleanup | `tests/ingest.test.ts` | yes |
+| Integration | Upsert idempotency, change detection, expiry/revival, bootstrap, rollback, push cleanup, primary-vs-secondary dedupe | `tests/ingest.test.ts` | yes |
+| Block handling | 403/429/304/zero-parse → no expiry, backoff, health degraded | `tests/ingest.test.ts` | yes |
+| Browser lane (manual) | `browse` renders a public page; no login/captcha bypass | `src/lib/browser.ts` | no |
 | Web | `astro check`, `astro build`, API 200/304/404 | `npm run check && npm run build` | yes |
 | E2E (optional) | List renders, seen persists, SSE event appears | Playwright | no (manual) |
 | Live | `sources:check` against real endpoints | CLI | no (manual, reviewed) |
@@ -310,8 +349,8 @@ After M0:
   `src/pages/api/jobs*`, `src/components/`, `src/styles/`,
   `src/scripts/filters.ts`, `src/scripts/seen.ts`. Owns M2–M3.
 - **Lane B (ingest):** `src/lib/normalize.ts`, `relevance.ts`, `ingest.ts`,
-  `src/lib/sources/*`, `worker/`, `scripts/ingest.ts`, adapter fixtures. Owns
-  M1 and M6.
+  `src/lib/browser.ts`, `src/lib/sources/*`, `worker/`, `scripts/ingest.ts`,
+  adapter fixtures. Owns M1 and M6.
 - **Lane C (realtime):** `src/lib/live.ts`, `src/pages/api/events.ts`,
   `src/scripts/live.ts`, `public/sw.js`, `src/lib/push.ts`,
   `src/pages/api/push/*`, `src/scripts/push.ts`. Owns M4–M5 after M1.
